@@ -1,0 +1,1105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Catarina Milho — Curriculum Vitae</title>
+<meta name="description" content="Catarina Milho, PhD in Chemical and Biological Engineering. Research in bacteriophages, biofilms, water and gut microbiomes; grant writing, project and laboratory management.">
+<link rel="preload" href="fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* Self-hosted fonts (SIL Open Font License) — no third-party requests */
+@font-face{font-family:"Archivo";src:url(fonts/archivo-var.woff2) format("woff2");font-weight:300 800;font-stretch:62% 125%;font-style:normal;font-display:swap}
+@font-face{font-family:"IBM Plex Mono";src:url(fonts/plexmono-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"IBM Plex Mono";src:url(fonts/plexmono-500.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Newsreader";src:url(fonts/newsreader-regular.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Newsreader";src:url(fonts/newsreader-italic.woff2) format("woff2");font-weight:400;font-style:italic;font-display:swap}
+:root{
+  color-scheme: light;
+  --page:#F3F0EA;
+  --sheet:#FBFAF7;
+  --ink:#1B1B19;
+  --ink-2:#5B574F;
+  --ink-3:#7A756C;
+  --rule:#DCD6CB;
+  --grid:#E9E5DD;
+  --brand:#0A4646;      /* the deep green of her CV — UI accent, portrait ring, front folder */
+  --data:#00826F;       /* series 1 — validated on --sheet */
+  --data-wash:rgba(0,130,111,.10);
+  --muted:#B8AFA1;      /* de-emphasis series */
+  --f-profile:#E7E1D6;
+  --f-funding:#E3CCAF;
+  --f-research:#DDC5B8;
+  --f-experience:#CDD5C8;
+  --f-lab:#CDD7D9;
+  --f-community:#E8DCC6;
+  --f-education:#DCD3C7;
+  --f-contact:#0A4646;
+  --sans:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+  --serif:"Newsreader",Georgia,serif;
+  --grain:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .07 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--page);color:var(--ink);font:400 16px/1.55 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:3px}
+a:hover{color:var(--data)}
+:focus-visible{outline:2px solid var(--data);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(18px,4vw,48px)}
+.mono{font-family:var(--mono);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase}
+.muted{color:var(--ink-2)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---------- top bar ---------- */
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:26px 0 18px;border-bottom:1px solid var(--rule)}
+.topbar .r{text-align:right;color:var(--brand)}
+
+/* ---------- hero ---------- */
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:end;padding:clamp(36px,5vw,64px) 0 clamp(28px,4vw,44px)}
+.name{font-family:var(--sans);font-stretch:62%;font-variation-settings:"wdth" 62;font-weight:780;text-transform:uppercase;
+  font-size:clamp(68px,11.6vw,168px);line-height:.84;letter-spacing:-.01em;margin:0;color:var(--brand)}
+.role{margin:22px 0 0;color:var(--ink);font:500 13px/1.5 var(--mono);letter-spacing:.16em;text-transform:uppercase}
+.lede{font:400 clamp(17px,1.45vw,20px)/1.45 var(--serif);margin:20px 0 0;max-width:40ch;color:var(--ink)}
+.lede .l1{display:block;white-space:nowrap}
+.hero-rule{width:64px;height:2px;background:var(--brand);margin-top:30px}
+.hero-meta{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:18px;color:var(--ink-2)}
+.hero-meta a{text-decoration:none;border-bottom:1px solid var(--rule);padding-bottom:2px}
+.hero-meta a:hover{color:var(--brand);border-color:var(--brand)}
+
+/* portrait — cut-out photo in front of a green disc, standing on the hero's base line (as in the references) */
+.hero{border-bottom:1px solid var(--ink);padding-bottom:0;align-items:stretch}
+.hero-text{padding-bottom:clamp(28px,4vw,48px);align-self:end}
+/* the photo column takes the height of the text column: the top of her hair lines up with the top of the name */
+.visual{position:relative;align-self:stretch;min-height:420px;container-type:size;overflow:visible}
+.visual .disc{position:absolute;left:63%;top:14cqh;width:78cqh;aspect-ratio:1;border-radius:50%;background:var(--brand);transform:translateX(-50%)}
+.visual .ring{position:absolute;left:63%;top:calc(14cqh - 16px);width:calc(78cqh + 32px);aspect-ratio:1;border-radius:50%;border:1px solid var(--brand);opacity:.3;transform:translateX(-50%) translateX(-14px)}
+/* a tight halo in the page tone separates the dark curls from the dark green */
+.visual img{position:absolute;bottom:0;left:40%;height:106cqh;width:auto;max-width:none;transform:translateX(-50%);
+  filter:drop-shadow(0 0 1px rgba(243,240,234,.4))}
+
+/* profile icons */
+.icons{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.ico{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1px solid var(--brand);color:var(--brand);text-decoration:none;transition:background .15s,color .15s}
+.ico svg{width:20px;height:20px;display:block}
+.ico:hover,.ico:focus-visible{background:var(--brand);color:#F3F0EA}
+
+/* folder tabs */
+.tab{--r:10px;appearance:none;border:0;cursor:pointer;background:var(--c);background-image:var(--grain);color:var(--ink);
+  font:500 11px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;padding:9px 14px 8px;border-radius:var(--r) var(--r) 0 0;white-space:nowrap}
+.tab::before,.tab::after{content:"";position:absolute;bottom:0;width:var(--r);height:var(--r);pointer-events:none}
+.tab::before{left:calc(var(--r) * -1);background:radial-gradient(circle at 0 0,transparent calc(var(--r) - .5px),var(--c) var(--r))}
+.tab::after{right:calc(var(--r) * -1);background:radial-gradient(circle at 100% 0,transparent calc(var(--r) - .5px),var(--c) var(--r))}
+
+/* logos */
+.logo{display:block;height:calc(var(--lh,26px) * var(--k,1));width:auto;max-width:var(--lw,128px);object-fit:contain;object-position:left center;
+  filter:grayscale(1) contrast(1.05);opacity:.72;mix-blend-mode:multiply;transition:filter .2s,opacity .2s}
+.logo.tall{--lh:38px}
+a:hover .logo,.entry:hover .logo,.grant:hover .logo,.logo:hover{filter:none;opacity:1}
+.logo.flat{filter:grayscale(1) contrast(2.2)}
+.logo.light,.logo.light:hover{filter:brightness(0)!important}
+.logo.dim{filter:grayscale(1) brightness(.5)}
+.worked .logo,.worked .logo:hover{filter:grayscale(1) brightness(0);opacity:.6}
+.worked .logo.flat{filter:grayscale(1) contrast(4)}
+.worked .logo:hover{opacity:.9}
+.worked{display:grid;grid-template-columns:auto minmax(0,1fr);gap:28px;align-items:center;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:18px 0}
+.worked .row{display:flex;flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:clamp(8px,2vw,22px);min-width:0}
+.worked .row .logo{flex:0 1 auto;min-width:0;object-position:center}
+.worked .logo{--lh:28px;--lw:118px}
+.worked .logo.tall{--lh:44px}
+
+/* ---------- cabinet ---------- */
+.cabinet{padding:44px 0 80px}
+.tabs{display:flex;align-items:flex-end;gap:0;padding:0 10px;overflow-x:auto;scrollbar-width:none;position:relative;z-index:2;margin-bottom:-1px}
+.tabs::-webkit-scrollbar{display:none}
+.tabs .tab{position:relative;margin-right:3px;transform:translateY(4px);opacity:.82;transition:transform .15s ease,opacity .15s;padding:10px 14px}
+.tabs .tab .n{display:none}
+.tabs .tab:hover{transform:translateY(1px);opacity:1}
+.tabs .tab[aria-selected="true"]{transform:none;opacity:1;z-index:3;padding-bottom:12px}
+.tabs .tab.dark{color:#F3F0EA}
+.panel{background:var(--c);background-image:var(--grain);border-radius:8px;padding:clamp(6px,.9vw,10px);position:relative;z-index:1;
+  box-shadow:0 12px 30px -26px rgba(40,30,20,.5)}
+.panel[hidden]{display:none}
+.sheet{background:var(--sheet);border-radius:4px;padding:clamp(22px,4vw,56px);box-shadow:0 1px 2px rgba(0,0,0,.06)}
+.sheet + .sheet{margin-top:14px}
+.dark-sheet{background:transparent;color:#F3F0EA;box-shadow:none}
+
+.f-head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:end;border-bottom:1px solid var(--rule);padding-bottom:22px;margin-bottom:34px}
+.f-title{font-family:var(--sans);font-stretch:62%;font-variation-settings:"wdth" 62;font-weight:760;text-transform:uppercase;font-size:clamp(44px,6.5vw,84px);line-height:.88;margin:10px 0 0}
+.f-intro{font:400 19px/1.45 var(--serif);max-width:58ch;margin:0 0 34px;color:var(--ink)}
+h3{font:600 12px/1.3 var(--mono);letter-spacing:.16em;text-transform:uppercase;margin:46px 0 16px;display:flex;align-items:center;gap:12px}
+h3::before{content:"";width:22px;height:2px;background:var(--data)}
+h3:first-child{margin-top:0}
+.note{font-size:13px;line-height:1.5;color:var(--ink-2);max-width:78ch}
+.note b{color:var(--ink);font-weight:600}
+.cols{display:grid;grid-template-columns:repeat(var(--k,2),minmax(0,1fr));gap:clamp(20px,3vw,44px)}
+
+/* stat tiles */
+.tiles{display:grid;grid-template-columns:1.5fr repeat(3,1fr);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.tile{padding:22px 22px 20px 0}
+.tile + .tile{padding-left:22px;border-left:1px solid var(--rule)}
+.tile .v{font:600 44px/1 var(--sans);letter-spacing:-.01em}
+.tile.lead .v{font-size:64px;color:var(--ink)}
+.tile .l{font-size:13.5px;line-height:1.4;margin-top:10px;color:var(--ink-2);max-width:30ch}
+.tile .l b{color:var(--ink);font-weight:600}
+.tiles2{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--rule)}
+.tiles2 .tile{padding-top:18px}
+.tiles2 .tile .v{font-size:32px}
+
+/* charts */
+.chart{position:relative;width:100%}
+.chart svg{display:block;overflow:visible}
+.axis text,.lbl{font:400 11px var(--mono);fill:var(--ink-2);font-variant-numeric:tabular-nums}
+.lane-lbl{font:500 12.5px var(--sans);fill:var(--ink)}
+.lane-sub{font:400 11px var(--sans);fill:var(--ink-3)}
+.end-lbl{font:600 13px var(--sans);fill:var(--ink)}
+.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:12.5px;color:var(--ink-2);margin:0 0 12px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:7px;vertical-align:-1px}
+.legend.mini{gap:6px 20px;font:500 10.5px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-2);margin:4px 0 18px}
+.legend.mini i{width:8px;height:8px;border-radius:50%;margin-right:7px;vertical-align:0}
+.hit{fill:transparent;cursor:default}
+.hit:focus{outline:none}
+.hit:focus-visible{stroke:var(--ink);stroke-width:1}
+#tip{position:fixed;z-index:50;pointer-events:none;background:#1B1B19;color:#F3F0EA;border-radius:6px;padding:9px 12px;font-size:12.5px;line-height:1.35;max-width:300px;
+  box-shadow:0 8px 24px rgba(0,0,0,.18);opacity:0;transform:translateY(4px);transition:opacity .12s,transform .12s}
+#tip.on{opacity:1;transform:none}
+#tip .tv{font-weight:600;font-size:15px}
+#tip .tl{color:#C9C3B8}
+#tip .row{display:flex;gap:8px;align-items:baseline}
+#tip .key{display:inline-block;width:12px;height:2px;background:#7FD1C1;transform:translateY(-3px)}
+
+/* grant rows (bar list) */
+.grants{display:grid;gap:0}
+.grant{display:grid;grid-template-columns:86px 92px minmax(0,1.25fr) minmax(0,1fr);gap:18px;align-items:center;padding:16px 0;border-top:1px solid var(--grid)}
+.grant:last-child{border-bottom:1px solid var(--grid)}
+.grant .yr{font:500 12px var(--mono);color:var(--ink-2)}
+.grant .t{font-weight:600;line-height:1.3}
+.grant .f{font-size:13px;color:var(--ink-2);margin-top:3px}
+.grant .rl{font-size:12px;color:var(--ink-3);margin-top:3px}
+.track{position:relative;height:24px;display:flex;align-items:center}
+.bar{height:12px;background:var(--data);border-radius:0 4px 4px 0;min-width:2px}
+.bar.out{background:transparent;box-shadow:inset 0 0 0 1.5px var(--data)}
+.bar-v{font:600 13px var(--sans);margin-left:8px;white-space:nowrap}
+.badge{display:inline-block;font:500 10.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;padding:2px 6px;border-radius:3px;border:1px solid var(--rule);color:var(--ink-2);margin-left:6px;vertical-align:1px}
+.badge.ok{border-color:var(--data);color:var(--brand)}
+
+table.plain{width:100%;border-collapse:collapse;font-size:14px}
+table.plain th{font:500 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-2);text-align:left;padding:8px 10px 8px 0;border-bottom:1px solid var(--rule)}
+table.plain td{padding:11px 10px 11px 0;border-bottom:1px solid var(--grid);vertical-align:top}
+table.plain td.num,table.plain th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;padding-right:0}
+.tbl-wrap{overflow-x:auto}
+
+/* lists */
+.entries{display:grid}
+.entry{display:grid;grid-template-columns:150px minmax(0,1fr);gap:20px;padding:20px 0;border-top:1px solid var(--grid)}
+.entry .when,.pos .when{font:500 12px/1.5 var(--mono);color:var(--ink-2)}
+.entry .when .tag,.pos .when .tag{display:block;margin-top:6px;color:var(--data)}
+.entry h4,.pos h4{margin:0;font-size:17px;line-height:1.3;font-weight:600}
+.entry .org,.pos .org{color:var(--ink-2);font-size:14px;margin-top:2px}
+.entry p{margin:8px 0 0;font-size:14.5px;line-height:1.55;max-width:80ch}
+.entry .head{display:grid;grid-template-columns:minmax(0,1fr) 140px;gap:18px;align-items:start}
+.entry .head .logo{justify-self:end;object-position:right center}
+/* collapsible position rows */
+details.pos{border-top:1px solid var(--grid);margin:0}
+details.pos > summary{display:grid;grid-template-columns:150px minmax(0,1fr) 140px 18px;gap:20px;align-items:start;padding:18px 0;
+  font:inherit;letter-spacing:0;text-transform:none;cursor:pointer}
+details.pos > summary::after{content:"+";font:400 18px/1 var(--mono);color:var(--ink-3);justify-self:end}
+details.pos[open] > summary::after{content:"–"}
+details.pos > summary .logo{justify-self:end;object-position:right center}
+details.pos > summary:hover .logo{filter:none;opacity:1}
+details.pos .body{padding:0 0 20px 170px}
+details.pos .body p{margin:0;font-size:14.5px;line-height:1.6;max-width:80ch}
+.more{appearance:none;border:1px solid var(--rule);background:transparent;border-radius:999px;padding:8px 16px;font:500 12.5px var(--sans);cursor:pointer;color:var(--ink);margin-top:14px}
+.more:hover{border-color:var(--ink)}
+.grant .lg .logo{--lh:24px;--lw:84px;filter:grayscale(1) contrast(1.6)}
+.grant .lg .logo.tall{--lh:34px}
+.grant .lg .logo.light{filter:brightness(0)}
+.grant:hover .lg .logo{filter:none}
+td .who{display:flex;align-items:center;gap:10px;margin-top:4px}
+td .who .logo{--lh:18px;--lw:72px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:12.5px;padding:4px 10px;border-radius:999px;background:#F0ECE4;color:var(--ink)}
+.chip.k{font-family:var(--mono);font-size:11.5px;background:transparent;border:1px solid var(--rule)}
+.pubs{list-style:none;margin:0;padding:0;counter-reset:p}
+.pubs li{display:grid;grid-template-columns:56px minmax(0,1fr);gap:14px;padding:14px 0;border-top:1px solid var(--grid);font-size:14.5px;line-height:1.5}
+.pubs .y{font:500 12px/1.9 var(--mono);color:var(--ink-2)}
+.pubs .ti{font-weight:600}
+.pubs .au{color:var(--ink-2);font-size:13.5px}
+.pubs .au b{color:var(--ink);font-weight:600;text-decoration:underline;text-decoration-color:var(--data);text-underline-offset:3px}
+.pubs .src{font-size:13.5px}
+.pubs .src a{font-family:var(--mono);font-size:12px}
+.filters{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 6px}
+.filters button{appearance:none;border:1px solid var(--rule);background:transparent;border-radius:999px;padding:6px 14px;font:500 12.5px var(--sans);cursor:pointer;color:var(--ink)}
+.filters button[aria-pressed="true"]{background:var(--ink);color:var(--sheet);border-color:var(--ink)}
+details{border-top:1px solid var(--rule);margin-top:26px}
+summary{cursor:pointer;padding:16px 0;font:600 12px var(--mono);letter-spacing:.14em;text-transform:uppercase;list-style:none;display:flex;justify-content:space-between}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:16px}
+details[open] summary::after{content:"–"}
+.themes{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.theme{border:1px solid var(--rule);border-radius:6px;padding:18px 18px 16px;background:#fff}
+.theme .p{font:500 11px var(--mono);letter-spacing:.08em;color:var(--ink-2)}
+.theme h4{margin:8px 0 6px;font-size:16.5px;line-height:1.25}
+.theme p{margin:0;font-size:13.5px;color:var(--ink-2);line-height:1.5}
+.quote{font:italic 400 clamp(22px,2.4vw,30px)/1.3 var(--serif);margin:0;max-width:30ch}
+
+/* contact */
+.contact{color:#F3F0EA}
+.contact .f-head{border-color:rgba(255,255,255,.18)}
+.contact .f-title{color:#F3F0EA}
+.contact h3::before{background:#7FD1C1}
+.links{display:grid;gap:0;max-width:640px}
+.email-big{display:inline-flex;align-items:center;gap:14px;text-decoration:none;color:#F3F0EA;font:500 clamp(17px,1.6vw,21px)/1.2 var(--sans);letter-spacing:-.01em;padding:6px 0 10px;border-bottom:1px solid rgba(255,255,255,.25);max-width:100%;overflow-wrap:anywhere}
+.email-big .ico{flex:none;width:44px;height:44px;border-color:#7FD1C1;color:#7FD1C1}
+.email-big .ico svg{width:20px;height:20px}
+.email-big .arr{color:#7FD1C1;transition:transform .15s}
+.email-big:hover{color:#F3F0EA;border-color:#7FD1C1}
+.email-big:hover .arr{transform:translateX(4px)}
+.email-big:hover .ico{background:#7FD1C1;color:var(--brand)}
+.pcards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.pcard{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:14px;align-items:center;padding:18px;border:1px solid rgba(255,255,255,.2);border-radius:8px;text-decoration:none;color:#F3F0EA;transition:background .15s,border-color .15s}
+.pcard .ico{grid-row:1 / 3;border-color:#7FD1C1;color:#7FD1C1;font:600 11px var(--mono)}
+.pcard .pl{font-size:16px;font-weight:600;align-self:end}
+.pcard .ph{font:400 12px/1.4 var(--mono);color:#C9D3CF;overflow-wrap:anywhere;align-self:start}
+.pcard:hover{background:rgba(255,255,255,.06);border-color:#7FD1C1;color:#F3F0EA}
+.pcard:hover .ico{background:#7FD1C1;color:var(--brand)}
+.links > a,.links > span{display:flex;justify-content:space-between;align-items:center;padding:16px 0;border-top:1px solid rgba(255,255,255,.18);text-decoration:none;font-size:17px}
+.links a:hover{color:#7FD1C1}
+.contact .note,.contact .muted{color:#C9D3CF}
+
+footer{padding:30px 0 50px;border-top:1px solid var(--rule);display:flex;justify-content:center;gap:14px;flex-wrap:wrap;color:var(--ink-2)}
+footer .dot{color:var(--brand)}
+
+/* ---------- responsive ---------- */
+@media (max-width:980px){
+  .hero{grid-template-columns:1fr}
+  .visual{width:100%;height:clamp(380px,112vw,520px);overflow:hidden}
+  .visual .disc,.visual .ring{left:58%}
+  .visual img{left:44%}
+  .hero-text{padding-bottom:8px}
+  .worked{grid-template-columns:1fr;gap:14px}
+  .tiles{grid-template-columns:1fr 1fr}
+  .tile:nth-child(3){padding-left:0;border-left:0}
+  .tile{border-top:1px solid var(--rule)}
+  .tile:nth-child(-n+2){border-top:0}
+  .tiles2{grid-template-columns:1fr 1fr}
+  .tiles2 .tile:nth-child(3){padding-left:0;border-left:0}
+  .cols{--k:1 !important}
+}
+@media (max-width:680px){
+  .topbar{font-size:10px;letter-spacing:.1em}
+  .topbar .l{max-width:62%}
+  .grant{grid-template-columns:1fr;gap:8px}
+  .grant .lg:empty{display:none}
+  .entry{grid-template-columns:1fr;gap:6px}
+  .entry .head{grid-template-columns:1fr}
+  .entry .head .logo{justify-self:start;object-position:left center;order:-1}
+  details.pos > summary{grid-template-columns:minmax(0,1fr) 18px;gap:6px 12px}
+  details.pos > summary .when{grid-column:1}
+  details.pos > summary .logo{display:none}
+  details.pos > summary::after{grid-column:2;grid-row:1}
+  details.pos .body{padding:0 0 18px}
+  .worked .row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px 14px;justify-items:center}
+  .worked .row .logo{--lh:24px;--lw:100%;max-width:100%}
+  .worked .logo.tall{--lh:36px}
+  .pcards{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pcard{grid-template-columns:1fr;padding:14px;row-gap:8px}
+  .pcard .ico{grid-row:auto}
+  .pcard{align-content:start}
+  .pcard .pl,.pcard .ph{align-self:start}
+  .email-big{gap:12px;font-size:17px}
+  .pubs li{grid-template-columns:1fr;gap:2px}
+  .f-head{grid-template-columns:1fr}
+  .tile.lead .v{font-size:48px}
+  .tile .v{font-size:34px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media print{
+  body{background:#fff}
+  .tabs,#tip,.filters,.more{display:none!important}
+  .logo{filter:none;opacity:1}
+  .panel{display:block!important;background:#fff!important;box-shadow:none;padding:0;break-before:page}
+  .panel.contact-panel{color:#000}
+  .contact,.contact .f-title,.links a{color:#000!important}
+  .sheet{box-shadow:none;padding:0}
+  details{display:block}details>*{display:block}
+}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header class="topbar">
+    <div class="mono l">Microbiology · Research · Funding · Project Management</div>
+    <div class="mono r">Curriculum Vitae</div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-text">
+      <h1 class="name">Catarina<br>Milho</h1>
+      <p class="role">PhD in Chemical &amp; Biological Engineering</p>
+      <p class="lede"><span class="l1">Over fifteen years of laboratory research.</span> From bacteriophages and biofilms to water and gut microbiomes, alongside grant writing, project and laboratory management, and accreditation.</p>
+      <div class="hero-rule"></div>
+      <nav class="icons" id="hero-links" aria-label="Profiles and contact"></nav>
+    </div>
+    <div class="visual">
+      <span class="disc" aria-hidden="true"></span><span class="ring" aria-hidden="true"></span>
+      <img src="assets/catarina-milho.webp" alt="Portrait of Catarina Milho" width="864" height="1152" fetchpriority="high">
+    </div>
+  </section>
+
+  <section class="worked" aria-label="Organisations she has worked at">
+    <span class="mono muted">Worked at</span>
+    <div class="row" id="worked"></div>
+  </section>
+</div>
+
+<main class="wrap cabinet" id="cabinet">
+  <div class="tabs" role="tablist" aria-label="Sections" id="tabs"></div>
+  <div id="panels"></div>
+</main>
+
+<div class="wrap">
+  <footer class="mono">
+    <span>Catarina Milho</span><span class="dot" aria-hidden="true">·</span><span>Curriculum Vitae 2027</span>
+  </footer>
+</div>
+
+<div id="tip" role="tooltip" aria-hidden="true"></div>
+
+<script>
+/* =====================================================================
+   EDIT HERE — public profile links. Leave a value empty to hide it.
+   (No phone, address or date of birth is published on this site.)
+   ===================================================================== */
+const LINKS = {
+  email:        ["catmilho","gmail.com"],   // [user, domain] — joined in the browser, so the address is not plain text in the HTML
+  orcid:        "https://orcid.org/0000-0002-4176-765X",
+  linkedin:     "https://www.linkedin.com/in/catarina-milho/",
+  cienciavitae: "https://www.cienciavitae.pt/portal/831F-279C-BBA8",
+  researchgate: "https://www.researchgate.net/profile/Catarina-Milho-2",
+  cvPdf:        ""    // a public, redacted PDF of the CV (optional)
+};
+const EMAIL = LINKS.email && LINKS.email.length===2 ? LINKS.email.join("@") : "";
+
+/* Profile icons — simple monochrome marks (currentColor) */
+const ICONS = {
+  email:  '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3.8 7.2l8.2 5.9 8.2-5.9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>',
+  orcid:  '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="7" cy="6.4" r="1.35" fill="currentColor"/><rect x="6" y="9" width="2" height="9.5" fill="currentColor"/><path fill="currentColor" fill-rule="evenodd" d="M10.4 9h3.4c3 0 4.8 2 4.8 4.75S16.8 18.5 13.8 18.5h-3.4zm2 1.8v5.9h1.3c1.9 0 2.9-1.3 2.9-2.95s-1-2.95-2.9-2.95z"/></svg>',
+  linkedin:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5.6" cy="5.8" r="1.7" fill="currentColor"/><rect x="4.1" y="9" width="3" height="11" fill="currentColor"/><path fill="currentColor" d="M9.8 9h2.9v1.5c.5-.9 1.7-1.8 3.4-1.8 3 0 3.8 2 3.8 4.6V20h-3v-5.9c0-1.4-.3-2.6-1.8-2.6s-2.3 1.1-2.3 2.6V20h-3z"/></svg>',
+  cienciavitae:'<svg viewBox="0 0 24 24" aria-hidden="true"><text x="12" y="16.2" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="700" font-size="11.5" letter-spacing="-.3" fill="currentColor">CV</text></svg>',
+  researchgate:'<svg viewBox="0 0 24 24" aria-hidden="true"><text x="3.2" y="18" font-family="Archivo,sans-serif" font-weight="700" font-size="14" fill="currentColor">R</text><text x="12.6" y="11.5" font-family="Archivo,sans-serif" font-weight="700" font-size="9.5" fill="currentColor">G</text></svg>'
+};
+const PROFILES = [
+  {k:"orcid",        label:"ORCID",         url:LINKS.orcid,        handle:LINKS.orcid.replace(/^https?:\/\/orcid\.org\//,"")},
+  {k:"linkedin",     label:"LinkedIn",      url:LINKS.linkedin,     handle:"in/catarina-milho"},
+  {k:"cienciavitae", label:"Ciência Vitae", url:LINKS.cienciavitae, handle:LINKS.cienciavitae.split("/").pop()},
+  {k:"researchgate", label:"ResearchGate",  url:LINKS.researchgate, handle:LINKS.researchgate.split("/").pop()},
+  {k:"email",        label:"Email",         url:EMAIL?"mailto:"+EMAIL:"", handle:EMAIL}
+].filter(p=>p.url);
+function icon(k){ const s=document.createElement("span"); s.className="ic"; s.innerHTML=ICONS[k]; return s.firstChild; }
+
+/* Logos (from each organisation's own website). Shown in grey; colour on hover. */
+const LOGOS = {
+  ceb:        {src:"logos/ceb.png",         alt:"Centre of Biological Engineering, University of Minho", k:1.65, dim:true},
+  ulisboa:    {src:"logos/ulisboa.png",     alt:"University of Lisbon"},
+  ffulisboa:  {src:"logos/ffulisboa.png",   alt:"Faculty of Pharmacy, University of Lisbon", tall:true},
+  ist:        {src:"logos/ist.png",         alt:"Instituto Superior Técnico"},
+  itqb:       {src:"logos/itqb.svg",        alt:"ITQB NOVA", k:.8},
+  fairjourney:{src:"logos/fairjourney.svg", alt:"FairJourney Biologics", k:1.2},
+  aquavalor:  {src:"logos/aquavalor.png",   alt:"AquaValor", flat:true, k:.72},
+  imm:        {src:"logos/imm.png",         alt:"iMM — Instituto de Medicina Molecular João Lobo Antunes", light:true, k:.9},
+  biodata:    {src:"logos/biodata.svg",     alt:"BioData.pt — ELIXIR Portugal"},
+  fct:        {src:"logos/fct.svg",         alt:"FCT — Fundação para a Ciência e a Tecnologia"},
+  ani:        {src:"logos/ani.png",         alt:"ANI — Agência Nacional de Inovação", light:true},
+  biocodex:   {src:"logos/biocodex.svg",    alt:"Biocodex Microbiota Foundation", tall:true},
+  eu:         {src:"logos/eu.svg",          alt:"European Union"}
+};
+function logo(key, extra){ const L=LOGOS[key]; if(!L) return null; const cls=["logo"]; if(L.tall) cls.push("tall"); if(L.flat) cls.push("flat"); if(L.light) cls.push("light"); if(L.dim) cls.push("dim"); if(extra) cls.push(extra);
+  return h("img",{class:cls.join(" "),src:L.src,alt:L.alt,title:L.alt,loading:"lazy",decoding:"async",style:L.k?`--k:${L.k}`:""}); }
+
+/* ============================== DATA ============================== */
+const FOLDERS = [
+  {id:"profile",    n:"01", label:"Profile",       title:"Profile",              c:"var(--f-profile)"},
+  {id:"education",  n:"02", label:"Education",     title:"Education & Training", c:"var(--f-education)"},
+  {id:"experience", n:"03", label:"Experience",    title:"Experience",           c:"var(--f-experience)"},
+  {id:"funding",    n:"04", label:"Funding",       title:"Funding",              c:"var(--f-funding)"},
+  {id:"research",   n:"05", label:"Research",      title:"Research",             c:"var(--f-research)"},
+  {id:"lab",        n:"06", label:"Lab & Quality", title:"Lab & Quality",        c:"var(--f-lab)"},
+  {id:"community",  n:"07", label:"Teaching",      title:"Teaching & Community", c:"var(--f-community)"},
+  {id:"contact",    n:"08", label:"Contact",       title:"Contact",              c:"var(--f-contact)", dark:true}
+];
+
+// Grants she helped plan and write (or led), as stated in the CV.
+const GRANTS = [
+  {start:2024, period:"2024–", title:"AGEWISE — Unravelling the gut–hormone axis in women’s ageing", funder:"Biocodex Microbiota Foundation Portugal 2024", role:"Team member · scientific planning & writing", host:"iMM", logo:"biocodex", amount:25000, status:"approved"},
+  {start:2023, period:"2023", title:"MIMIC", funder:"FCT — Scientific Research & Technological Development Projects 2023", role:"Supported preparation & submission", host:"iMM", logo:"fct", amount:249980, status:"submitted"},
+  {start:2023, period:"2023–", title:"OralTherm", funder:"‘la Caixa’ Foundation — Promove, Mobilising R&D Projects 2023", role:"Team member · scientific planning & writing", host:"AquaValor", amount:301945, status:"approved"},
+  {start:2022, period:"2022–2023", title:"Interface Mission — CoLAB funding", funder:"ANI — Call for CoLABs 01/C05-i02/2022", role:"Team member · scientific planning & writing", host:"AquaValor", logo:"ani", amount:2300000, status:"approved"},
+  {start:2021, period:"2021–2023", title:"Aquae Vitae — Thermal water as a source of life and health", funder:"‘la Caixa’ Foundation — Promove 2020, ‘The future of the interior’", role:"Team member · scientific planning & writing · project manager", host:"AquaValor", amount:629032.50, status:"approved"},
+  {start:2014, period:"2014–2018", title:"Doctoral Fellowship — compact safe phage for Salmonella control in foods", funder:"FCT — SFRH/BD/94434/2013", role:"Principal investigator (PhD student)", host:"CEB, University of Minho", logo:"fct", amount:60000, status:"approved"}
+];
+
+// Institutional / strategic funding of teams she belonged to — context only.
+const TEAM_FUNDING = [
+  {period:"2023–", name:"iMM-CARE — Boosting clinical research for the benefit of society", funder:"Horizon Europe, WIDERA-2022-ACCESS-01 (101060102)", logo:"eu", amount:15000000},
+  {period:"2023–", name:"UIDB/50005/2020", funder:"FCT — R&D unit funding", logo:"fct", amount:5973503.25},
+  {period:"2023–", name:"UIDP/50005/2020", funder:"FCT — R&D unit funding", logo:"fct", amount:1637500},
+  {period:"2020–2023", name:"Highly qualified human resources in SMEs and CoLABs (NORTE-06-3559-FSE-000201)", funder:"NORTE 2020 / ESF", amount:434796.30},
+  {period:"2018–2019", name:"PEst UID/BIO/04469/2019 — Strategic funding 2019", funder:"FCT", logo:"fct", amount:1015060},
+  {period:"2015–2018", name:"PEst UID/BIO/04469/2013 — Strategic funding 2015–2018", funder:"FCT", logo:"fct", amount:4060240}
+];
+
+const THEMES = [
+  {k:"Tuberculosis clinical isolates",           segs:[[2007.67,2008.67]], where:"Faculty of Pharmacy, Univ. Lisbon", note:"MIRU-VNTR genotyping of clinical isolates"},
+  {k:"Bacterial genetics (Burkholderia)",        segs:[[2008.67,2009.67]], where:"Instituto Superior Técnico", note:"bceM / bceN genes, D-rhamnose biosynthesis"},
+  {k:"Bacteriophages & phage therapy",           segs:[[2009.75,2010.96],[2013.75,2019.12]], where:"Faculty of Pharmacy, Univ. Lisbon · CEB, Univ. Minho", note:"Mycobacteriophage lysins; engineered Salmonella phages; biofilms"},
+  {k:"Host–pathogen biology (Chlamydia)",        segs:[[2011.33,2013.70]], where:"ITQB, Oeiras", note:"Type III secretion substrates of C. trachomatis"},
+  {k:"Antibody discovery",                       segs:[[2019.25,2020.22]], where:"FairJourney Biologics (industry)", note:"Phage display, ELISA, flow cytometry, SPR"},
+  {k:"Water microbiome & natural antimicrobials",segs:[[2020.67,2023.63]], where:"AquaValor CoLAB, Chaves", note:"16S metagenomics of natural mineral waters; antibiofilm activity"},
+  {k:"Gut microbiome & colorectal cancer",       segs:[[2023.92,2024.96]], where:"iMM, Lisbon", note:"Translational microbiome research"},
+  {k:"Research data & scientific communities",   segs:[[2025.17,2026.22]], where:"BioData.pt", note:"Life & health data ecosystem; ELIXIR-related activities"}
+];
+
+const PUBS = [
+  {y:null, acc:true, first:false, type:"Article", au:"Ferreira F, Guimarães R, Lemos A, Milho C, da Silveira TFF, Heleno SA, Barros L, Pintado M, Alves MJ", t:"Harnessing the power of natural mineral waters in bread formulations: effects on chemical, physical and physicochemical properties", src:"Applied Sciences (accepted)"},
+  {y:2023, first:false, type:"Review", au:"Ueda JM, Milho C, Heleno SA, Soria-Lopez A, Carpena M, Alves MJ, Pires T, Prieto MA, Simal-Gandara J, Calhelha RC, Ferreira ICFR, Barros L", t:"Emerging strategies to combat methicillin-resistant Staphylococcus aureus (MRSA): natural agents with high potential", src:"Current Pharmaceutical Design, 2023", doi:"10.2174/1381612829666230410095155"},
+  {y:2022, first:true, type:"Article", au:"Milho C, Sillankorva S", t:"Implication of a gene deletion on a Salmonella Enteritidis phage growth parameters", src:"Virus Research 308:198654, 2022", doi:"10.1016/j.virusres.2021.198654"},
+  {y:2021, first:false, type:"Review", au:"Guimarães R, Milho C, Liberal Â, Silva J, Fonseca C, Barbosa A, Ferreira ICFR, Alves MJ, Barros L", t:"Antibiofilm potential of medicinal plants against Candida spp. oral biofilms: a review", src:"Antibiotics 10(9):1142, 2021", doi:"10.3390/antibiotics10091142"},
+  {y:2021, first:true, type:"Article", au:"Milho C, Silva J, Guimarães R, Ferreira ICFR, Barros L, Alves MJ", t:"Antimicrobials from medicinal plants: an emergent strategy to control oral biofilms", src:"Applied Sciences 11:4020, 2021", doi:"10.3390/app11094020"},
+  {y:2019, first:true, type:"Article", au:"Milho C, Silva MD, Alves D, Oliveira H, Sousa C, Pastrana LM, Azeredo J, Sillankorva S", t:"Escherichia coli and Salmonella Enteritidis dual-species biofilms: interspecies interactions and antibiofilm efficacy of phages", src:"Scientific Reports 9:18183, 2019", doi:"10.1038/s41598-019-54847-y"},
+  {y:2019, first:true, type:"Book chapter", au:"Milho C, Silva MD, Sillankorva S", t:"Biofilm applications of bacteriophages", src:"In: Bacteriophages — Biology, Technology, Therapy. Springer, 2019 (ISBN 978-3-319-41985-5)"},
+  {y:2019, first:false, type:"Article", au:"Alves D, Marques A, Milho C, Costa MJ, Pastrana LM, Cerqueira MA, Sillankorva SM", t:"Bacteriophage ϕIBB-PF7A loaded on sodium alginate-based films to prevent microbial meat spoilage", src:"International Journal of Food Microbiology 291:121–127, 2019", doi:"10.1016/j.ijfoodmicro.2018.11.026"},
+  {y:2018, first:false, type:"Book chapter", au:"Costa AR, Milho C, Azeredo J, Pires DP", t:"Synthetic biology to engineer bacteriophage genomes", src:"In: Bacteriophage Therapy. Humana Press, 2018 (ISBN 978-1-4939-7395-8)"},
+  {y:2018, first:true, type:"Article", au:"Milho C, Andrade M, Vilas Boas D, Alves D, Sillankorva S", t:"Antimicrobial assessment of phage therapy using a porcine model of biofilm infection", src:"International Journal of Pharmaceutics 557:112–123", doi:"10.1016/j.ijpharm.2018.12.004"},
+  {y:2018, first:true, type:"Article", au:"Milho C, Silva MD, Melo L, Santos S, Azeredo J, Sillankorva S", t:"Control of Salmonella Enteritidis on food contact surfaces with bacteriophage PVP-SE2", src:"Biofouling 30:1–16, 2018", doi:"10.1080/08927014.2018.1501475"},
+  {y:2016, first:false, type:"Article", au:"Inácio ÂS, Nunes A, Milho C, Mota LJ, Borrego MJ, Gomes JP, Vaz WL, Vieira OV", t:"In vitro activity of quaternary ammonium surfactants against streptococcal, chlamydial, and gonococcal infective agents", src:"Antimicrobial Agents and Chemotherapy 60(6):3323–32, 2016", doi:"10.1128/AAC.00166-16"},
+  {y:2014, first:false, type:"Article", au:"da Cunha M, Milho C, Almeida F, Pais SV, Borges V, Maurício R, Borrego MJ, Gomes JP, Mota LJ", t:"Identification of type III secretion substrates of Chlamydia trachomatis using Yersinia enterocolitica as a heterologous system", src:"BMC Microbiology 14:40, 2014", doi:"10.1186/1471-2180-14-40"},
+  {y:2013, first:false, type:"Article", au:"Pais SV, Milho C, Almeida F, Mota LJ", t:"Identification of novel type III secretion chaperone–substrate complexes of Chlamydia trachomatis", src:"PLoS One 8(2):e56292, 2013", doi:"10.1371/journal.pone.0056292"},
+  {y:2011, first:false, type:"Article", au:"Catalão MJ, Milho C, Gil F, Moniz-Pereira J, Pimentel M", t:"A second endolysin gene is fully embedded in-frame with the lysA gene of mycobacteriophage Ms6", src:"PLoS One 6(6):e20515, 2011", doi:"10.1371/journal.pone.0020515"},
+  {y:2009, first:false, type:"Article", au:"Perdigão J, Milho C, Carrilho L, Brum L, Portugal I", t:"Genotypic analysis of Mycobacterium tuberculosis isolates from a Lisbon hospital in Portugal", src:"Revista Portuguesa de Pneumologia 15(5):761–9, 2009"}
+];
+
+const POSTERS = [
+  [2024,false,"Enhancing colorectal cancer detection: integrating Portuguese microbiome and clinical data for early diagnosis","Microbiome 2024, Cold Spring Harbor Laboratory, New York, USA (submitted)"],
+  [2024,false,"The role of the Mediterranean diet and its constituents in gut microbiota and colorectal cancer risk — study protocol (PT)","XXVI APNEP Annual Congress, Porto"],
+  [2023,false,"The hydrogenome of natural mineral waters: contrasting characteristics at harvesting sites and water storage tanks","MicroBiotec 2023, Covilhã"],
+  [2023,false,"Exploring the natural thermal water potential for enhancing value-added bakery products","2nd International Virtual Conference on Food Science & Nutrition (submitted abstract)"],
+  [2023,true,"Antimicrobial activity against enteric bacterial pathogens of five natural mineral waters from the North of Portugal","Dare2Change 2023, Porto"],
+  [2021,false,"Quality of life and sleep of thermal spa users in Chaves (PT)","International Congress “Health Literacy and Self-care”, Bragança"],
+  [2018,false,"Electrospun nanofibres as an encapsulation vehicle for Felix O1 bacteriophage for food packaging","IUFoST 2018, Mumbai, India"],
+  [2018,true,"Interspecies interactions of S. Enteritidis and E. coli dual-species biofilms and their control by bacteriophages","Viruses of Microbes 2018 (EMBO Workshop), Wrocław, Poland"],
+  [2017,true,"Interspecies interactions and bacteriophage control in mixed S. Enteritidis and E. coli biofilms","Microbiotec 17, Porto"],
+  [2017,true,"Control of Salmonella Enteritidis on food contact surfaces with bacteriophage PVP-SE2","Phages in Medicine, Food and Biotechnology, Oxford, UK"],
+  [2016,false,"Alginate-based films as a carrier of bacteriophages against Pseudomonas fluorescens","IUFoST 2016, Dublin, Ireland"],
+  [2016,true,"Use of bacteriophages to prevent Salmonella Enteritidis biofilm formation on poultry skins at refrigerated temperatures","Biofilms 7, Porto"],
+  [2015,true,"Prevention and control of Salmonella Enteritidis on poultry skins using φ38 phage","Phages in Interaction IV, Leuven, Belgium"],
+  [2012,true,"Identification of novel type III secretion substrates of Chlamydia trachomatis","7th Meeting of the European Society for Chlamydia Research, Amsterdam"],
+  [2011,false,"Screen for novel type III secretion effectors of Chlamydia trachomatis","Microbiotec 2011, Braga"],
+  [2010,false,"The Ms6 phage LysA is an amidase endolysin with activity against Gram-positive bacteria","Viruses of Microbes, Paris"],
+  [2008,false,"Characterization of gidB mutations in streptomycin-resistant isolates in Lisbon","29th Congress of the European Society of Mycobacteriology, Bulgaria"],
+  [2008,false,"Analysis of tuberculosis clinical isolates from a Lisbon hospital by MIRU-VNTR","29th Congress of the European Society of Mycobacteriology, Bulgaria"]
+];
+
+const POSITIONS = [
+  {logo:"biodata", short:"Communities Manager", orgS:"BioData.pt", lane:"Community manager · BioData.pt", a:2025.17,b:2026.22, when:"Mar 2025 – Mar 2026", tag:"Research infrastructure", title:"Communities, Communication & Events Manager", org:"BioData.pt — Portuguese infrastructure for biological data",
+   p:"Supported the growth of scientific communities in the national life- and health-data ecosystem, coordinating collaboration between researchers, infrastructures and institutional partners. Responsible for strategic project reporting — activities, milestones and dissemination — within the GLIM-BioData initiative, and for institutional representation in ELIXIR-related activities."},
+  {logo:"imm", short:"Lab Manager", orgS:"iMM, Lisbon", lane:"Lab manager · iMM", a:2023.92,b:2024.96, when:"Dec 2023 – Dec 2024", tag:"Research institute", title:"Lab Manager — Microbiome in Health & Disease Translational Laboratory", org:"Instituto de Medicina Molecular João Lobo Antunes (iMM), Lisbon",
+   p:"Experimental work and day-to-day laboratory operations: SOP development, equipment maintenance, quality-standards compliance and staff training. Supported grant applications to FCT (MIMIC, €249,980, submitted) and the Biocodex Microbiota Foundation (AGEWISE, €25,000, approved). Gut microbiome and colorectal cancer."},
+  {logo:"aquavalor", short:"Head of Health R&D", orgS:"AquaValor CoLAB, Chaves", lane:"Senior researcher · AquaValor", a:2020.67,b:2023.63, when:"Sep 2020 – Aug 2023", tag:"Collaborative laboratory", title:"Senior Researcher — Head of Health R&D", org:"AquaValor — CVTT and Collaborative Laboratory (CoLAB), Chaves",
+   p:"Led the Health R&D area and managed the R&I Laboratory. Project manager of Aquae Vitae (‘la Caixa’ Foundation). Characterised the microbiome of Portuguese natural mineral waters by 16S metagenomic sequencing (Illumina MiSeq) and screened bacterial strains for therapeutic properties. Worked on the IPAC accreditation of the Microbiology and Sampling areas of the Water Characterisation Laboratory. Mentored BSc, MSc and postgraduate students. Identified funding opportunities and co-wrote three approved grants totalling €3.23M."},
+  {logo:"fairjourney", short:"Senior Research Associate", orgS:"FairJourney Biologics", lane:"Senior research associate · FairJourney", a:2019.25,b:2020.22, when:"Apr 2019 – Mar 2020", tag:"Industry", title:"Senior Research Associate", org:"FairJourney Biologics, Porto",
+   p:"Antibody discovery: quality control and storage of immunological samples, antibody DNA sequence analysis, selection by phage display, characterisation by ELISA and flow cytometry, and functional characterisation of antibodies and fragments by surface plasmon resonance (SPR). Written and oral reporting."},
+  {logo:"ceb", short:"PhD Researcher", orgS:"CEB, Univ. Minho", lane:"PhD researcher · CEB, Univ. Minho", a:2013.75,b:2019.12, when:"Oct 2013 – Feb 2019", tag:"Academia", title:"PhD Researcher — FCT doctoral fellowship", org:"Centre of Biological Engineering, University of Minho, Braga",
+   p:"Supervised by Sanna Sillankorva and Joana Azeredo. Project: “Using synthetic biology tools to create a compact safe phage for Salmonella control in foods”. Phage genome engineering (BRED, capture of phage genomic DNA on a BAC), genetic engineering of E. coli and S. Enteritidis, antimicrobial and antibiofilm assays, and phages as control agents for foodborne pathogens in planktonic and biofilm states."},
+  {logo:"itqb", short:"Research Fellow", orgS:"ITQB, Oeiras", lane:"Research fellow · ITQB", a:2011.33,b:2013.70, when:"May 2011 – Sep 2013", tag:"Academia", title:"Research Fellow", org:"ITQB — Instituto de Tecnologia Química e Biológica, Oeiras",
+   p:"Supervised by Jaime Mota. Projects PTDC/SAU-MII/099623/2008 (Chlamydia trachomatis inclusion membrane proteins) and ERA-PTG/0005/2010 (Brucella, Chlamydia and Coxiella effectors). Gene cloning, protein expression and purification, co-immunoprecipitation, Western blotting, expression in mammalian cell lines, C. trachomatis transformation, epifluorescence and confocal microscopy."},
+  {logo:"ffulisboa", short:"Research Fellow", orgS:"Pharmacy, Univ. Lisbon", lane:"Research fellow · Pharmacy, Univ. Lisbon", a:2009.75,b:2010.96, when:"Oct 2009 – Dec 2010", tag:"Academia", title:"Research Fellow", org:"Faculty of Pharmacy, University of Lisbon",
+   p:"Supervised by Madalena Pimentel. Project PTDC/SAL-FCT/73017/2006: lytic genes of mycobacteriophages with antimicrobial activity against mycobacteria. Phage production and titration, overexpression of phage proteins in E. coli."},
+  {logo:"ist", short:"MSc Researcher", orgS:"Técnico, Lisbon", lane:"MSc researcher · IST", a:2008.67,b:2009.67, when:"Sep 2008 – Sep 2009", tag:"Academia", title:"MSc Researcher", org:"Instituto Superior Técnico, Lisbon",
+   p:"Supervised by Sílvia Sousa and Mário Santos. Cloning and functional analysis of the bceM and bceN genes, presumably involved in D-rhamnose biosynthesis in the Burkholderia cepacia complex."},
+  {logo:"ffulisboa", short:"Undergraduate Researcher", orgS:"Pharmacy, Univ. Lisbon", lane:"Undergraduate researcher · Pharmacy, Univ. Lisbon", a:2007.67,b:2008.67, when:"Sep 2007 – Sep 2008", tag:"Academia", title:"Undergraduate Researcher", org:"Faculty of Pharmacy, University of Lisbon",
+   p:"Supervised by Isabel Portugal. Analysis of tuberculosis clinical isolates from a Lisbon hospital by mycobacterial interspersed repetitive units (MIRU-VNTR)."}
+];
+
+const SUPERVISION = [
+  [2022,"2022–2023","Beatriz Rocha","MSc","Health Applied Sciences — Biotechnology, Polytechnic Institute of Bragança","ESKAPE bacteria: a natural-product-based disinfectant for abiotic surfaces","Co-supervisor"],
+  [2022,"2022–2023","Marlene Semedo","MSc","Health Applied Sciences — Biotechnology, Polytechnic Institute of Bragança","Antimicrobial and antibiofilm activity of medicinal-plant extracts and Chaves natural mineral water on vaginal pathogens and microbiota","Tutor"],
+  [2020,"2020–2021","Andreia Silva","MSc","Clinical Analysis & Public Health, Polytechnic of Porto","Antimicrobial and antibiofilm activity of thermal water and Matricaria recutita on oral microorganisms","Tutor"],
+  [2015,"2015–2016","Arlete Marques","BSc","Chemical & Biological Engineering, University of Minho","Antimicrobial assessment of phages entrapped in bio-based structures","Tutor"],
+  [2015,"2015–2016","Rui Cardoso","BSc","Applied Biology, University of Minho","Effect of bacteriophages on Salmonella Enteritidis viability in ready-to-eat lettuce","Tutor"],
+  [2014,"2014–2015","Carlos Simões","MSc","Bioengineering, University of Minho","Construction of an innocuous Salmonella phage","Tutor"]
+];
+const LECTURES = [
+  [2023,"May 2023","Water quality and safety in thermal establishments and spas","Postgraduate programme in Health & Wellbeing, IPB — School of Hospitality and Wellbeing, Chaves"],
+  [2021,"Oct 2021","Cleaning and disinfection; waste and wastewater treatment","Postgraduate programme in Thermalism & Spa, AquaValor · IPB · Univ. Vigo, Chaves"],
+  [2021,"Oct 2021","Bacterial biofilms — formation, diseases and control strategies","MSc in Health Applied Sciences, IPB — School of Health, Bragança"]
+];
+const TALKS = [
+  [2023,"Mar 2023","Aquae Vitae — thermal water as a source of life and health","Final partner meeting of the iWATERMAP project, University of Minho, Braga"],
+  [2022,"May 2022","Aquae Vitae — thermal water as a source of life and health (PT)","Ciência ’22 — Encontro Ciência 2022, Lisbon"],
+  [2021,"Nov 2021","AquaValor CoLAB","2nd Annual Meeting of Collaborative Laboratories, University of Aveiro"]
+];
+const EVENTS = [
+  [2025,"Jul 2025","Ready for BioData Management — intensive course","CIIMAR, Matosinhos"],
+  [2025,"Apr 2025","3rd Microbiome Summit","Lisbon"],
+  [2025,"Mar 2025","6th Technical Meeting of BioData.pt","University of Minho, Braga"],
+  [2025,"Mar 2025","GLIM kick-off meeting","University of Minho, Braga"],
+  [2024,"Mar 2024","Science Week 2024 workshop","Lisbon"],
+  [2023,"Jul 2023","V AQUAFORUM — European forum on natural mineral water research, innovation and valorisation","Valpaços · organising committee"],
+  [2023,"Jul 2023","Aqua Summer School, 2nd edition","AquaValor / IPB, Chaves · organising committee"],
+  [2022,"Dec 2022","IV Aqua Fórum do Alto Tâmega e Barroso","Chaves · organising committee"],
+  [2022,"Jul 2022","Aqua Summer School, 1st edition","AquaValor / IPB, Chaves · organising committee"],
+  [2022,"Mar 2022","World Water Day workshop","Chaves · organising committee"],
+  [2021,"Jun 2021","3rd AQUAFORUM — under the Portuguese Presidency of the Council of the EU","Vidago · organising committee"],
+  [2021,"Mar 2021","World Water Day workshop","Chaves · organising committee"],
+  [2017,"Jun 2017","3rd International Hands-On Phage Biotechnology course","University of Minho, Braga"],
+  [2016,"Jun 2016","Biofilms 7 — international conference","University of Porto"],
+  [2015,"Jul 2015","2nd International Hands-On Phage Biotechnology course","University of Minho, Braga"]
+];
+const TRAINING = [
+  [2025,"Digital content search, analysis and organisation","IEFP",25,"Communication & digital"],
+  [2025,"Photography & video technologies; social media management for organisations","IEFP",100,"Communication & digital"],
+  [2022,"Internal auditing (ISO 19011)","Equilibrium",7,"Quality, validation & sampling"],
+  [2022,"THUNDER Imager — live cell & 3D cell culture assays","Leica / Filsat",4,"Laboratory instrumentation"],
+  [2022,"QIAcube Connect — RNA/DNA extraction","Werfen",4,"Laboratory instrumentation"],
+  [2021,"MiSeq sequencing system","Illumina / Quilaban",16,"Laboratory instrumentation"],
+  [2021,"Flow cytometry — BD Accuri C6 Plus","Enzifarma",5,"Laboratory instrumentation"],
+  [2021,"CFX96 Deep Well qPCR — Legionella","Bio-Rad",7,"Laboratory instrumentation"],
+  [2021,"iQ-Check Legionella kits & CFX96 Touch real-time PCR","Bio-Rad",18,"Laboratory instrumentation"],
+  [2021,"Qubit 4 fluorometer","Thermo Fisher / Alfagene",3,"Laboratory instrumentation"],
+  [2021,"Laboratory accreditation — NP EN ISO/IEC 17025:2018","Equilibrium",14,"Quality, validation & sampling"],
+  [2021,"Analytical method validation and uncertainty estimation","Equilibrium",28,"Quality, validation & sampling"],
+  [2021,"Analytical method validation in microbiology","Equilibrium",7,"Quality, validation & sampling"],
+  [2021,"Drinking water — characteristics and analysis parameters (UFCD 7765)","CICCOPN",25,"Water analysis"],
+  [2021,"Water sampling","Equilibrium",21,"Quality, validation & sampling"],
+  [2021,"AutoScan 4 and LabPro software","Beckman Coulter",10,"Laboratory instrumentation"],
+  [2021,"HPLC UltiMate 3000 and GC Trace 1300","Unicam",18,"Laboratory instrumentation"],
+  [2021,"Atomic absorption spectrophotometry (flame, graphite furnace, hydride generation)","Unicam",18,"Laboratory instrumentation"],
+  [2021,"Water-analysis laboratory instruments (titrators, digesters, distillation, extraction, BOD)","ILC",14,"Laboratory instrumentation"]
+];
+
+/* ============================ HELPERS ============================= */
+const $ = (s, r=document) => r.querySelector(s);
+const SVGNS = "http://www.w3.org/2000/svg";
+function s(tag, attrs={}, parent){ const e=document.createElementNS(SVGNS,tag); for(const k in attrs) e.setAttribute(k,attrs[k]); if(parent) parent.appendChild(e); return e; }
+function h(tag, attrs={}, ...kids){ const e=document.createElement(tag); for(const k in attrs){ if(k==="class") e.className=attrs[k]; else if(k==="text") e.textContent=attrs[k]; else if(k==="html") e.innerHTML=attrs[k]; else if(k.startsWith("on")) e.addEventListener(k.slice(2),attrs[k]); else e.setAttribute(k,attrs[k]); } for(const c of kids){ if(c==null) continue; e.append(c.nodeType?c:document.createTextNode(c)); } return e; }
+const eurFull = n => new Intl.NumberFormat("en-GB",{style:"currency",currency:"EUR",maximumFractionDigits:n%1?2:0,minimumFractionDigits:n%1?2:0}).format(n);
+function eurShort(n){ if(n>=1e6){ let v=(n/1e6); v = v>=10? v.toFixed(1) : v.toFixed(2); return "€"+v.replace(/\.?0+$/,"")+"M"; } if(n>=1e3) return "€"+Math.round(n/1e3)+"K"; return "€"+n; }
+function sum(a){ return a.reduce((x,y)=>x+y,0); }
+function boldMilho(str){ const f=document.createDocumentFragment(); str.split(/(Milho C)/).forEach(p=>{ f.append(p==="Milho C"? h("b",{text:p}) : document.createTextNode(p)); }); return f; }
+
+/* tooltip — content via textContent only */
+const tip = $("#tip");
+function tipShow(x, y, rows){
+  tip.replaceChildren();
+  rows.forEach(r=>{
+    if(r.v!=null) tip.append(h("div",{class:"row"}, r.key? h("span",{class:"key"}):null, h("span",{class:"tv",text:r.v})));
+    if(r.l) tip.append(h("div",{class:"tl",text:r.l}));
+  });
+  tip.classList.add("on");
+  const w=tip.offsetWidth, hh=tip.offsetHeight;
+  let left = x+14, top = y-hh-12;
+  if(left+w > innerWidth-8) left = x-w-14;
+  if(top < 8) top = y+16;
+  tip.style.left = Math.max(8,left)+"px"; tip.style.top = top+"px";
+}
+function tipHide(){ tip.classList.remove("on"); }
+function bindTip(node, rowsFn){
+  node.setAttribute("tabindex","0");
+  node.addEventListener("pointermove", e=>tipShow(e.clientX,e.clientY,rowsFn()));
+  node.addEventListener("pointerleave", tipHide);
+  node.addEventListener("focus", ()=>{ const r=node.getBoundingClientRect(); tipShow(r.left+r.width/2, r.top, rowsFn()); });
+  node.addEventListener("blur", tipHide);
+}
+
+/* ============================ DERIVED ============================= */
+const approved = GRANTS.filter(g=>g.status==="approved");
+const approvedTotal = sum(approved.map(g=>g.amount));
+const aquaTotal = sum(approved.filter(g=>g.host==="AquaValor").map(g=>g.amount));
+const pubFirst = PUBS.filter(p=>p.first).length;
+const posterFirst = POSTERS.filter(p=>p[1]).length;
+const trainingHours = sum(TRAINING.map(t=>t[3]));
+
+/* ============================ FOLDERS ============================= */
+function folderHead(f, intro){
+  const frag = document.createDocumentFragment();
+  frag.append(h("div",{class:"f-head"},
+    h("div",{}, h("div",{class:"mono muted",text:`Folder ${f.n} / 0${FOLDERS.length}`}), h("h2",{class:"f-title",text:f.title})),
+    h("div",{class:"mono muted",text:"C. Milho"})));
+  if(intro) frag.append(h("p",{class:"f-intro",text:intro}));
+  return frag;
+}
+
+const BUILD = {
+profile(f, sh){
+  sh.append(folderHead(f, "A microbiologist who has worked in academia, industry, a collaborative laboratory, a research institute and a national research infrastructure — and who has repeatedly helped secure the funding that makes research possible."));
+  const tiles = h("div",{class:"tiles"},
+    h("div",{class:"tile lead"}, h("div",{class:"v",text:eurShort(approvedTotal)}), h("div",{class:"l", html:`approved across <b>${approved.length} grants</b> she helped plan and write, 2014–2024. Total grant values.`})),
+    h("div",{class:"tile"}, h("div",{class:"v",text:String(PUBS.length)}), h("div",{class:"l", html:`publications — <b>${pubFirst} as first author</b>, incl. 2 book chapters`})),
+    h("div",{class:"tile"}, h("div",{class:"v",text:String(POSTERS.length)}), h("div",{class:"l", html:`conference posters — <b>${posterFirst} as first author</b>`})),
+    h("div",{class:"tile"}, h("div",{class:"v",text:"2"}), h("div",{class:"l", html:`laboratory areas whose <b>IPAC accreditation</b> (ISO 17025) she worked on`}))
+  );
+  const tiles2 = h("div",{class:"tiles2"},
+    h("div",{class:"tile"}, h("div",{class:"v",text:String(SUPERVISION.length)}), h("div",{class:"l",text:"BSc & MSc students supervised or tutored"})),
+    h("div",{class:"tile"}, h("div",{class:"v",text:String(EVENTS.length)}), h("div",{class:"l",text:"scientific events co-organised"})),
+    h("div",{class:"tile"}, h("div",{class:"v",text:String(TALKS.length+LECTURES.length)}), h("div",{class:"l",text:"invited talks and guest lectures"})),
+    h("div",{class:"tile"}, h("div",{class:"v",text:"5"}), h("div",{class:"l",text:"sectors: academia, institute, CoLAB, industry, infrastructure"}))
+  );
+  sh.append(tiles, tiles2);
+  sh.append(h("h3",{text:"Research arc, 2007–2026"}));
+  sh.append(h("p",{class:"note",text:"Each line is a research theme; its length is the time she worked on it. The thread running through: how bacteria live together — in biofilms, waters and guts — and how to control them."}));
+  const c = h("div",{class:"chart",id:"chart-arc"}); sh.append(c);
+  CHARTS.push({el:c, fn:drawArc});
+  sh.append(h("h3",{text:"Working across"}));
+  sh.append(h("div",{class:"chips"}, ...["Bacteriophages","Biofilms","Antimicrobial & antibiofilm assays","Synthetic biology","16S metagenomics","Water microbiology","Gut microbiome","Natural antimicrobials","Antibody discovery","ISO 17025 accreditation","Grant writing","Project management","Lab management","Research communities"].map(t=>h("span",{class:"chip",text:t}))));
+},
+
+funding(f, sh){
+  sh.append(folderHead(f, `She has helped plan and write grant applications in three settings — her own doctoral fellowship, a collaborative laboratory and a research institute. Five were approved, for a combined ${eurShort(approvedTotal)}.`));
+  sh.append(h("div",{class:"cols",style:"--k:2;align-items:start"},
+    h("div",{}, h("h3",{text:"Cumulative approved funding"}), h("p",{class:"note",text:"Running total of approved grants she co-wrote, by project start year."}), (()=>{const c=h("div",{class:"chart",id:"chart-cum"}); CHARTS.push({el:c,fn:drawCumulative}); return c;})()),
+    h("div",{}, h("h3",{text:"How to read these numbers"}),
+      h("p",{class:"note",html:`<b>Amounts are whole-project values</b> as stated in the CV, not a personal share; most were team applications. Her role is listed as given: “team member — scientific planning and writing support”, except the doctoral fellowship, where she was the principal investigator.`}),
+      h("p",{class:"note",html:`<b>One application is shown but not counted:</b> MIMIC (FCT, 2023) was prepared and submitted; no outcome is stated.`}),
+      h("p",{class:"note",html:`<b>Funding of the wider teams she belonged to</b> — EU and national unit funding totalling ${eurShort(sum(TEAM_FUNDING.map(t=>t.amount)))} — is listed separately below and never added to her total.`}),
+      h("p",{class:"note",html:`Of the total, <b>${eurShort(aquaTotal)}</b> was approved during her three years at AquaValor, where she was also project manager of Aquae Vitae.`})
+    )));
+  sh.append(h("h3",{text:"Grants she helped plan and write"}));
+  sh.append(h("div",{class:"legend"}, h("span",{}, h("i",{style:"background:var(--data)"}),"Approved"), h("span",{}, h("i",{style:"box-shadow:inset 0 0 0 1.5px var(--data)"}),"Submitted, outcome not stated")));
+  const max = Math.max(...GRANTS.map(g=>g.amount));
+  const list = h("div",{class:"grants"});
+  GRANTS.forEach(g=>{
+    const pct = g.amount/max*100;
+    const bar = h("div",{class:"bar"+(g.status==="submitted"?" out":""),style:`width:calc((100% - 64px) * ${(pct/100).toFixed(4)})`});
+    const track = h("div",{class:"track"}, bar, h("span",{class:"bar-v",text:eurShort(g.amount)}));
+    bindTip(track, ()=>[{v:eurFull(g.amount),key:true},{l:`${g.title} · ${g.status==="approved"?"approved":"submitted"} · ${g.host}`}]);
+    track.setAttribute("aria-label",`${g.title}: ${eurFull(g.amount)}, ${g.status}`);
+    list.append(h("div",{class:"grant"},
+      h("div",{class:"yr",text:g.period}),
+      h("div",{class:"lg"}, logo(g.logo)),
+      h("div",{}, h("div",{class:"t"}, g.title, h("span",{class:"badge"+(g.status==="approved"?" ok":""),text:g.status})), h("div",{class:"f",text:g.funder}), h("div",{class:"rl",text:`${g.role} · ${g.host}`})),
+      track));
+  });
+  sh.append(list);
+  sh.append(h("p",{class:"note",style:"margin-top:10px",text:`Scale: bar length is proportional to the amount, from €0 to ${eurShort(max)}. The smallest grants are short on purpose.`}));
+  sh.append(h("h3",{text:"Funded teams she was part of"}));
+  sh.append(h("p",{class:"note",text:"Institutional, strategic and EU funding of the units where she worked, with her role listed as team member. Shown for context — the scale of the environments she has operated in — not as her own fundraising."}));
+  const tb = h("tbody");
+  TEAM_FUNDING.forEach(t=>tb.append(h("tr",{}, h("td",{class:"mono",style:"font-size:11.5px;letter-spacing:.04em;white-space:nowrap",text:t.period}), h("td",{}, h("div",{style:"font-weight:600",text:t.name}), h("div",{class:"muted",style:"font-size:13px",text:t.funder})), h("td",{class:"num",text:eurFull(t.amount)}))));
+  sh.append(h("div",{class:"tbl-wrap"}, h("table",{class:"plain"}, h("thead",{}, h("tr",{}, h("th",{text:"Period"}), h("th",{text:"Project / funder"}), h("th",{class:"num",text:"Total value"}))), tb)));
+},
+
+research(f, sh){
+  sh.append(folderHead(f, "Most of her work asks how bacteria behave in communities — biofilms, mixed species, natural waters, the gut — and how to control harmful ones without conventional antibiotics: with bacteriophages, engineered phages and natural compounds."));
+  const themeCards = [
+    ["2013–2019","Engineered bacteriophages","Synthetic-biology tools (BRED, BAC capture) to build a compact, safe phage for Salmonella control in foods; phage efficacy in biofilms, on food-contact surfaces and in a porcine infection model."],
+    ["2017–2021","Mixed-species biofilms","Interspecies interactions in S. Enteritidis / E. coli dual-species biofilms and how they change phage efficacy; reviews on oral and Candida biofilms."],
+    ["2020–2023","Natural mineral & thermal waters","16S metagenomic characterisation of Portuguese natural mineral waters (the “hydrogenome”), their antimicrobial activity and their use in food and cosmetic products."],
+    ["2020–2023","Natural antimicrobials","Medicinal-plant extracts and natural waters against oral, vaginal and ESKAPE pathogens; strategies against MRSA."],
+    ["2023–2024","Gut microbiome & cancer","Microbiome and clinical data for early colorectal-cancer detection; diet, gut microbiota and cancer risk; the gut–hormone axis in women’s ageing."],
+    ["2009–2013","Phage lysins & Chlamydia","Endolysins of mycobacteriophage Ms6; type III secretion substrates and chaperones of Chlamydia trachomatis."]
+  ];
+  sh.append(h("h3",{text:"Themes"}));
+  sh.append(h("div",{class:"themes"}, ...themeCards.map(t=>h("div",{class:"theme"}, h("div",{class:"p",text:t[0]}), h("h4",{text:t[1]}), h("p",{text:t[2]})))));
+  sh.append(h("h3",{text:"Publications per year"}));
+  sh.append(h("div",{class:"legend"}, h("span",{}, h("i",{style:"background:var(--data)"}),"First author"), h("span",{}, h("i",{style:"background:var(--muted)"}),"Co-author")));
+  const c=h("div",{class:"chart",id:"chart-pubs"}); sh.append(c); CHARTS.push({el:c,fn:drawPubs});
+  sh.append(h("p",{class:"note",style:"margin-top:8px",text:"Years without a publication are shown empty, not hidden. Book chapters are included; conference posters are listed separately below."}));
+  sh.append(h("h3",{text:`Publications (${PUBS.length})`}));
+  const filt = h("div",{class:"filters",role:"group","aria-label":"Filter publications"});
+  const ol = h("ol",{class:"pubs"});
+  const opts = [["All","all"],["First author","first"],["Articles & reviews","art"],["Book chapters","ch"]];
+  const PUB_PREVIEW = 6; let showAll = false, curMode = "all";
+  const moreBtn = h("button",{type:"button",class:"more",onclick:()=>{ showAll=!showAll; renderPubs(curMode); }});
+  function renderPubs(mode){
+    curMode = mode; ol.replaceChildren();
+    const sel = PUBS.filter(p=> mode==="all"||(mode==="first"&&p.first)||(mode==="ch"&&p.type==="Book chapter")||(mode==="art"&&p.type!=="Book chapter"));
+    moreBtn.hidden = sel.length <= PUB_PREVIEW;
+    moreBtn.textContent = showAll ? "Show fewer" : `Show all ${sel.length}`;
+    (showAll ? sel : sel.slice(0,PUB_PREVIEW)).forEach(p=>{
+      const src = h("div",{class:"src"}, h("span",{class:"muted",text:p.type+" · "}), p.src);
+      if(p.doi){ src.append(" · ", h("a",{href:"https://doi.org/"+p.doi, target:"_blank", rel:"noopener", text:"doi:"+p.doi})); }
+      ol.append(h("li",{}, h("div",{class:"y",text:p.acc?"Acc.":String(p.y)}), h("div",{}, h("div",{class:"ti",text:p.t}), h("div",{class:"au"}, boldMilho(p.au)), src)));
+    });
+  }
+  opts.forEach(([l,m],i)=>{ const b=h("button",{type:"button","aria-pressed":i===0?"true":"false",text:l,onclick:()=>{ filt.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed","false")); b.setAttribute("aria-pressed","true"); renderPubs(m); }}); filt.append(b); });
+  sh.append(filt, ol, moreBtn); renderPubs("all");
+  const det = h("details",{}, h("summary",{text:`Conference posters (${POSTERS.length}) · ${posterFirst} as first author`}));
+  const pl = h("ol",{class:"pubs"});
+  POSTERS.forEach(p=>pl.append(h("li",{}, h("div",{class:"y",text:String(p[0])}), h("div",{}, h("div",{class:"ti",text:p[2]}), h("div",{class:"src muted",text:p[3]+(p[1]?" · first author":"")})))));
+  det.append(pl); sh.append(det);
+  const det2 = h("details",{}, h("summary",{text:`Invited talks (${TALKS.length})`}));
+  const tl = h("ol",{class:"pubs"});
+  TALKS.forEach(t=>tl.append(h("li",{}, h("div",{class:"y",text:String(t[0])}), h("div",{}, h("div",{class:"ti",text:t[2]}), h("div",{class:"src muted",text:t[3]})))));
+  det2.append(tl); sh.append(det2);
+},
+
+experience(f, sh){
+  sh.append(folderHead(f, "Nine research positions over eighteen years, across five kinds of organisation. The later roles add management — of a laboratory, a research area, a funded project and a scientific community — on top of the bench work."));
+  sh.append(h("h3",{text:"Timeline"}));
+  sh.append(h("p",{class:"note",text:"One line, because no two positions overlap; gaps between jobs are left visible. Colour shows the kind of organisation. Click a position to read more."}));
+  sh.append(h("div",{class:"legend mini"}, ...SECTORS.map(x=>h("span",{}, h("i",{style:`background:${x.c}`}), x.tag))));
+  const c=h("div",{class:"chart",id:"chart-career"}); sh.append(c); CHARTS.push({el:c,fn:drawCareer});
+  sh.append(h("h3",{text:"Positions"}));
+  sh.append(h("p",{class:"note",style:"margin:-6px 0 8px",text:"Open a position for the details."}));
+  const list = h("div",{class:"entries"});
+  POSITIONS.forEach((p,i)=>{
+    const d = h("details",{class:"pos",id:"pos-"+i},
+      h("summary",{}, h("div",{class:"when"}, p.when, h("span",{class:"tag",text:p.tag})), h("div",{}, h("h4",{text:p.title}), h("div",{class:"org",text:p.org})), logo(p.logo) || h("span")),
+      h("div",{class:"body"}, h("p",{text:p.p})));
+    if(i<2) d.open = true;
+    list.append(d);
+  });
+  list.lastChild.style.borderBottom = "1px solid var(--grid)";
+  sh.append(list);
+},
+
+lab(f, sh){
+  sh.append(folderHead(f, "Bench skills built over five laboratories, and the less visible work that keeps a laboratory credible: standard operating procedures, method validation, equipment, training — and accreditation."));
+  sh.append(h("div",{class:"cols",style:"--k:2"},
+    h("div",{}, h("h3",{text:"Accreditation"}),
+      h("p",{style:"margin:0 0 14px;font-size:15px",html:"Involved in the <b>IPAC accreditation</b> of the <b>Microbiology</b> and <b>Sampling</b> areas of AquaValor’s Water Characterisation Laboratory, implementing standardised methods:"}),
+      h("div",{class:"chips"}, ...["ISO 17025","ISO 14189","ISO 16266","ISO 6222","ISO 9308-1","ISO 7899-2","ISO 11731","ISO 6461-2","NP 4343"].map(t=>h("span",{class:"chip k",text:t})), h("span",{class:"chip k",text:"ISO/TS 12869 · molecular"})),
+      h("p",{class:"note",style:"margin-top:12px",text:"Supporting training: ISO/IEC 17025:2018 requirements, internal auditing (ISO 19011), method validation and uncertainty, water sampling."})),
+    h("div",{}, h("h3",{text:"Laboratory management"}),
+      h("ul",{style:"margin:0;padding-left:18px;font-size:15px;line-height:1.7"},
+        h("li",{text:"Lab Manager, Microbiome in Health & Disease Translational Laboratory (iMM)"}),
+        h("li",{text:"Manager of the R&I Laboratory and head of Health R&D (AquaValor)"}),
+        h("li",{text:"SOP development, equipment maintenance, quality compliance"}),
+        h("li",{text:"Staff training and student mentoring"})))));
+  const groups = [
+    ["Microbiology", ["Antimicrobial & antibiofilm assays","Planktonic & biofilm models","Salmonella, Pseudomonas, E. coli culture","Water microbiology (ISO methods)","Legionella qPCR","Phage isolation, production & titration"]],
+    ["Molecular & synthetic biology", ["Gene cloning","PCR & primer design","Phage genome engineering (BRED)","BAC capture of phage DNA","16S metagenomics (Illumina MiSeq)","MIRU-VNTR genotyping","Nucleic-acid extraction (QIAcube)"]],
+    ["Proteins & antibodies", ["Protein overexpression & purification","SDS-PAGE & Western blot","Co-immunoprecipitation","Phage display","ELISA","Surface plasmon resonance (SPR)","Flow cytometry"]],
+    ["Cells & imaging", ["Mammalian cell lines","Chlamydia transformation","Epifluorescence & confocal microscopy","THUNDER 3D imaging"]],
+    ["Analytical chemistry", ["HPLC & GC","Atomic absorption spectrophotometry","Water physico-chemical analysis"]],
+    ["Software", ["Geneious","CLC Genomics Workbench","BLAST","DNASTAR","ClustalW","Chromas","Jpred · MyHits · ProtParam","ImageJ","MetaMorph","ZEN","GraphPad Prism","Microsoft Office"]]
+  ];
+  sh.append(h("h3",{text:"Techniques"}));
+  sh.append(h("div",{class:"cols",style:"--k:3"}, ...groups.map(g=>h("div",{}, h("div",{class:"mono",style:"margin-bottom:10px;color:var(--ink-2)",text:g[0]}), h("div",{class:"chips"}, ...g[1].map(t=>h("span",{class:"chip",text:t})))))));
+},
+
+community(f, sh){
+  sh.append(folderHead(f, "Supervising students, teaching postgraduate modules, speaking about her projects and organising the meetings where research communities form — from phage-biotechnology courses to European water forums and national data-infrastructure meetings."));
+  sh.append(h("h3",{text:"Activity by year"}));
+  sh.append(h("p",{class:"note",text:"One dot per activity, placed in its start year. Hover or focus a cell for details."}));
+  const c=h("div",{class:"chart",id:"chart-activity"}); sh.append(c); CHARTS.push({el:c,fn:drawActivity});
+  sh.append(h("h3",{text:`Supervision & tutoring (${SUPERVISION.length})`}));
+  const tb=h("tbody");
+  SUPERVISION.forEach(x=>tb.append(h("tr",{}, h("td",{class:"mono",style:"font-size:11.5px;white-space:nowrap",text:x[1]}), h("td",{}, h("div",{style:"font-weight:600",text:x[5]}), h("div",{class:"muted",style:"font-size:13px",text:`${x[2]} · ${x[3]}, ${x[4]}`})), h("td",{style:"white-space:nowrap",text:x[6]}))));
+  sh.append(h("div",{class:"tbl-wrap"}, h("table",{class:"plain"}, h("thead",{}, h("tr",{}, h("th",{text:"Years"}), h("th",{text:"Thesis"}), h("th",{text:"Role"}))), tb)));
+  sh.append(h("div",{class:"cols",style:"--k:2"},
+    h("div",{}, h("h3",{text:`Guest lectures (${LECTURES.length})`}), h("div",{class:"entries"}, ...LECTURES.map(l=>h("div",{class:"entry",style:"grid-template-columns:90px 1fr"}, h("div",{class:"when",text:l[1]}), h("div",{}, h("h4",{style:"font-size:15px",text:l[2]}), h("div",{class:"org",text:l[3]})))))),
+    h("div",{}, h("h3",{text:`Invited talks (${TALKS.length})`}), h("div",{class:"entries"}, ...TALKS.map(l=>h("div",{class:"entry",style:"grid-template-columns:90px 1fr"}, h("div",{class:"when",text:l[1]}), h("div",{}, h("h4",{style:"font-size:15px",text:l[2]}), h("div",{class:"org",text:l[3]}))))))));
+  const evd = h("details",{}, h("summary",{text:`Events co-organised (${EVENTS.length})`}));
+  sh.append(evd);
+  evd.append(h("div",{class:"entries"}, ...EVENTS.map(e=>h("div",{class:"entry",style:"grid-template-columns:110px 1fr;padding:12px 0"}, h("div",{class:"when",text:e[1]}), h("div",{}, h("h4",{style:"font-size:15px",text:e[2]}), h("div",{class:"org",text:e[3]}))))));
+},
+
+education(f, sh){
+  sh.append(folderHead(f, null));
+  const deg = [
+    ["2014 – 2019","PhD in Chemical and Biological Engineering","School of Engineering, University of Minho · Centre of Biological Engineering","Approved unanimously, with the distinction “Very Good”. Project: using synthetic biology tools to create a compact safe phage for Salmonella control in foods (FCT doctoral fellowship)."],
+    ["2008 – 2010","MSc in Applied Microbiology","Faculty of Sciences, University of Lisbon","Final grade 17 / 20."],
+    ["2004 – 2008","BSc in Microbiology (4 years)","Faculty of Medicine, University of Lisbon","Final grade 15.3 / 20."]
+  ];
+  sh.append(h("h3",{text:"Degrees"}));
+  const degLogo = ["ceb","ulisboa","ulisboa"];
+  sh.append(h("div",{class:"entries"}, ...deg.map((d,i)=>h("div",{class:"entry"}, h("div",{class:"when",text:d[0]}), h("div",{}, h("div",{class:"head"}, h("div",{}, h("h4",{text:d[1]}), h("div",{class:"org",text:d[2]})), logo(degLogo[i])), h("p",{text:d[3]}))))));
+  sh.append(h("h3",{text:"Continuing training"}));
+  sh.append(h("p",{class:"note",text:`${TRAINING.length} training courses, ${trainingHours} hours in total, 2021–2025. Hours by area:`}));
+  const c=h("div",{class:"chart",id:"chart-training"}); sh.append(c); CHARTS.push({el:c,fn:drawTraining});
+  const det = h("details",{}, h("summary",{text:`All courses (${TRAINING.length})`}));
+  const tb=h("tbody");
+  TRAINING.forEach(t=>tb.append(h("tr",{}, h("td",{class:"mono",style:"font-size:11.5px",text:String(t[0])}), h("td",{}, h("div",{text:t[1]}), h("div",{class:"muted",style:"font-size:12.5px",text:`${t[2]} · ${t[4]}`})), h("td",{class:"num",text:t[3]+" h"}))));
+  det.append(h("div",{class:"tbl-wrap"}, h("table",{class:"plain"}, h("thead",{}, h("tr",{}, h("th",{text:"Year"}), h("th",{text:"Course"}), h("th",{class:"num",text:"Hours"}))), tb)));
+  sh.append(det);
+  sh.append(h("div",{class:"cols",style:"--k:2"},
+    h("div",{}, h("h3",{text:"Languages"}), h("table",{class:"plain"}, h("tbody",{},
+      h("tr",{}, h("td",{text:"Portuguese"}), h("td",{class:"muted",text:"Native"})),
+      h("tr",{}, h("td",{text:"English"}), h("td",{class:"muted",text:"Excellent — reading, writing, speaking"}))))),
+    h("div",{}, h("h3",{text:"Beyond the lab"}), h("p",{style:"margin:0;font-size:15px",text:"Dance training: Royal Academy of Dance (grade 2) and five years at the School of Dance of the National Conservatory."}))));
+},
+
+contact(f, sh){
+  sh.classList.add("dark-sheet","contact");
+  sh.append(folderHead(f, null));
+  sh.querySelector(".f-head .mono:last-child").textContent = "";
+  sh.append(h("p",{class:"quote",text:"Looking for a team that needs research done well — and funded."}));
+  sh.append(h("p",{class:"note",style:"margin:18px 0 0;max-width:60ch",text:"Open to research, laboratory-management and research-management positions in microbiology, the microbiome and related fields."}));
+  if(EMAIL){
+    sh.append(h("h3",{text:"Email"}));
+    sh.append(h("a",{class:"email-big",href:"mailto:"+EMAIL}, h("span",{class:"ico"}, icon("email")), h("span",{text:EMAIL}), h("span",{class:"arr","aria-hidden":"true",text:"→"})));
+  }
+  sh.append(h("h3",{text:"Profiles"}));
+  const L = h("div",{class:"pcards"});
+  PROFILES.filter(p=>p.k!=="email").forEach(p=>L.append(h("a",{class:"pcard",href:p.url,target:p.k==="email"?"_self":"_blank",rel:"noopener"},
+    h("span",{class:"ico"}, icon(p.k)), h("span",{class:"pl",text:p.label}), h("span",{class:"ph",text:p.handle}))));
+  if(LINKS.cvPdf) L.append(h("a",{class:"pcard",href:LINKS.cvPdf,target:"_blank",rel:"noopener"}, h("span",{class:"ico",text:"PDF"}), h("span",{class:"pl",text:"CV (PDF)"}), h("span",{class:"ph",text:"Download"})));
+  sh.append(L);
+}
+};
+
+/* ============================ CHARTS ============================== */
+const CHARTS = [];
+function base(el, height){ el.replaceChildren(); const W = Math.max(280, el.clientWidth); const svg = s("svg",{width:W,height:height,viewBox:`0 0 ${W} ${height}`,role:"img"}, el); return {svg,W}; }
+
+function drawArc(el){
+  const narrow = el.clientWidth < 640;
+  const lab = narrow?0:250, rowH = narrow?44:34, top=8, axisH=26;
+  const H = top + THEMES.length*rowH + axisH;
+  const {svg,W} = base(el,H);
+  svg.setAttribute("aria-label","Timeline of research themes from 2007 to 2026");
+  const x0=2007, x1=2026.5, X = v => lab + (v-x0)/(x1-x0)*(W-lab-8);
+  const g = s("g",{class:"axis"},svg);
+  for(let y=2008;y<=2026;y+=narrow?4:2){ s("line",{x1:X(y),x2:X(y),y1:top,y2:H-axisH,stroke:"var(--grid)"},g); s("text",{x:X(y),y:H-8,"text-anchor":"middle"},g).textContent=y; }
+  THEMES.forEach((t,i)=>{
+    const yb = top + i*rowH + (narrow? 30 : rowH/2);
+    const lt = s("text",{class:"lane-lbl",x:narrow?X(x0):0,y:narrow? yb-12 : yb+4},svg); lt.textContent=t.k;
+    t.segs.forEach(([a,b])=>{
+      s("rect",{x:X(a),y:yb-5,width:Math.max(4,X(b)-X(a)),height:10,rx:4,fill:"var(--data)"},svg);
+      const hit = s("rect",{class:"hit",x:X(a)-4,y:yb-12,width:Math.max(24,X(b)-X(a)+8),height:24,"aria-label":`${t.k}, ${Math.floor(a)}–${Math.floor(b)}`},svg);
+      bindTip(hit, ()=>[{v:`${Math.floor(a)}–${Math.floor(b)}`,key:true},{l:t.k},{l:t.where+" · "+t.note}]);
+    });
+  });
+}
+
+function drawCumulative(el){
+  const H=250, pad={l:46,r:64,t:16,b:28};
+  const {svg,W} = base(el,H);
+  svg.setAttribute("aria-label",`Cumulative approved funding reaching ${eurFull(approvedTotal)} by 2024`);
+  const years=[]; for(let y=2013;y<=2025;y++) years.push(y);
+  let run=0; const pts = years.map(y=>{ const add=approved.filter(g=>g.start===y); run+=sum(add.map(g=>g.amount)); return {y,v:run,add}; });
+  const X = y => pad.l + (y-2013)/(2025-2013)*(W-pad.l-pad.r);
+  const ymax=3.5e6, Y = v => pad.t + (1-v/ymax)*(H-pad.t-pad.b);
+  const g=s("g",{class:"axis"},svg);
+  [0,1e6,2e6,3e6].forEach(v=>{ s("line",{x1:pad.l,x2:W-pad.r,y1:Y(v),y2:Y(v),stroke:"var(--grid)"},g); s("text",{x:pad.l-8,y:Y(v)+4,"text-anchor":"end"},g).textContent = v? "€"+(v/1e6)+"M":"€0"; });
+  years.forEach(y=>{ if(y%2===1) return; s("text",{x:X(y),y:H-8,"text-anchor":"middle"},g).textContent=y; });
+  // step path
+  let d=`M${X(pts[0].y)},${Y(pts[0].v)}`; for(let i=1;i<pts.length;i++){ d+=`H${X(pts[i].y)}V${Y(pts[i].v)}`; }
+  s("path",{d:d+`V${Y(0)}H${X(2013)}Z`,fill:"var(--data-wash)",stroke:"none"},svg);
+  s("path",{d,fill:"none",stroke:"var(--data)","stroke-width":2,"stroke-linejoin":"round","stroke-linecap":"round"},svg);
+  pts.filter(p=>p.add.length).forEach(p=> s("circle",{cx:X(p.y),cy:Y(p.v),r:4.5,fill:"var(--data)",stroke:"var(--sheet)","stroke-width":2},svg));
+  const last=pts[pts.length-1];
+  s("text",{class:"end-lbl",x:X(last.y)+8,y:Y(last.v)+4},svg).textContent=eurShort(last.v);
+  // crosshair layer
+  const cross = s("line",{y1:pad.t,y2:H-pad.b,stroke:"var(--ink-3)","stroke-width":1,opacity:0},svg);
+  const ov = s("rect",{class:"hit",x:pad.l,y:pad.t,width:W-pad.l-pad.r,height:H-pad.t-pad.b,"aria-label":"Cumulative funding by year"},svg);
+  let cur=pts[pts.length-1];
+  const rows = ()=> [{v:eurFull(cur.v),key:true},{l:`Cumulative to ${cur.y}`}, ...(cur.add.length? cur.add.map(g=>({l:`+ ${eurShort(g.amount)} · ${g.title.split(" — ")[0]}`})) : [{l:"No new approved grant this year"}])];
+  ov.setAttribute("tabindex","0");
+  ov.addEventListener("pointermove",e=>{ const r=svg.getBoundingClientRect(); const yv=2013+((e.clientX-r.left)-pad.l)/(W-pad.l-pad.r)*12; cur=pts[Math.max(0,Math.min(pts.length-1,Math.round(yv)-2013))]; cross.setAttribute("x1",X(cur.y)); cross.setAttribute("x2",X(cur.y)); cross.setAttribute("opacity",1); tipShow(e.clientX,e.clientY,rows()); });
+  ov.addEventListener("pointerleave",()=>{cross.setAttribute("opacity",0);tipHide();});
+  ov.addEventListener("keydown",e=>{ const i=pts.indexOf(cur); if(e.key==="ArrowRight"&&i<pts.length-1) cur=pts[i+1]; else if(e.key==="ArrowLeft"&&i>0) cur=pts[i-1]; else return; e.preventDefault(); cross.setAttribute("x1",X(cur.y)); cross.setAttribute("x2",X(cur.y)); cross.setAttribute("opacity",1); const r=svg.getBoundingClientRect(); tipShow(r.left+X(cur.y), r.top+Y(cur.v), rows()); });
+  ov.addEventListener("focus",()=>{ cross.setAttribute("x1",X(cur.y)); cross.setAttribute("x2",X(cur.y)); cross.setAttribute("opacity",1); const r=svg.getBoundingClientRect(); tipShow(r.left+X(cur.y), r.top+Y(cur.v), rows()); });
+  ov.addEventListener("blur",()=>{cross.setAttribute("opacity",0);tipHide();});
+}
+
+function drawPubs(el){
+  const H=200, pad={l:28,r:8,t:18,b:28};
+  const {svg,W}=base(el,H);
+  const cats=[]; for(let y=2009;y<=2023;y++) cats.push(y); cats.push("Acc.");
+  const data = cats.map(c=>{ const list=PUBS.filter(p=> c==="Acc."? p.acc : p.y===c); return {c, first:list.filter(p=>p.first).length, co:list.filter(p=>!p.first).length, list}; });
+  svg.setAttribute("aria-label","Publications per year, 2009 to 2023, split into first-author and co-author");
+  const band=(W-pad.l-pad.r)/cats.length, bw=Math.min(24,band*.62), ymax=3, Y=v=>pad.t+(1-v/ymax)*(H-pad.t-pad.b);
+  const g=s("g",{class:"axis"},svg);
+  [0,1,2,3].forEach(v=>{ s("line",{x1:pad.l,x2:W-pad.r,y1:Y(v),y2:Y(v),stroke:"var(--grid)"},g); s("text",{x:pad.l-8,y:Y(v)+4,"text-anchor":"end"},g).textContent=v; });
+  data.forEach((d,i)=>{
+    const cx = pad.l + band*i + band/2, x=cx-bw/2;
+    const show = band>34 || (typeof d.c==="number" ? d.c%2===1 : true);
+    if(show) s("text",{x:cx,y:H-8,"text-anchor":"middle"},g).textContent = typeof d.c==="number" && band<46 ? "’"+String(d.c).slice(2) : d.c;
+    // first author at baseline, co-author on top, 2px gap
+    if(d.first){ const y0=Y(0), y1=Y(d.first); const top = d.co? y1 : y1; s("path",{d:roundTop(x,y1,bw,y0-y1, d.co?0:4),fill:"var(--data)"},svg); }
+    if(d.co){ const yb=Y(d.first)-(d.first?2:0), yt=Y(d.first+d.co); s("path",{d:roundTop(x,yt,bw,yb-yt,4),fill:"var(--muted)"},svg); }
+    const tot=d.first+d.co;
+    if(tot===3) s("text",{class:"lbl",x:cx,y:Y(tot)-6,"text-anchor":"middle",style:"fill:var(--ink);font-weight:500"},svg).textContent=tot;
+    const hit=s("rect",{class:"hit",x:pad.l+band*i,y:pad.t,width:band,height:H-pad.t-pad.b,"aria-label":`${d.c}: ${tot} publications, ${d.first} first author`},svg);
+    bindTip(hit,()=>[{v:`${tot} publication${tot===1?"":"s"}`,key:true},{l:`${d.c==="Acc."?"Accepted, in press":d.c} · ${d.first} first author, ${d.co} co-author`}, ...d.list.map(p=>({l:"· "+(p.t.length>70?p.t.slice(0,68)+"…":p.t)}))]);
+  });
+}
+function roundTop(x,y,w,h,r){ if(h<=0) return ""; r=Math.min(r,h,w/2); return `M${x},${y+h}V${y+r}Q${x},${y} ${x+r},${y}H${x+w-r}Q${x+w},${y} ${x+w},${y+r}V${y+h}Z`; }
+
+/* Career: one continuous track (no two jobs overlap), labels stacked in tiers above it,
+   the sector of each period bracketed below. Gaps between jobs stay visible. Click → opens the position. */
+// Sector palette — validated (dataviz validate_palette.js, light, on #FBFAF7): lightness, chroma, CVD and
+// normal-vision separation of time-adjacent sectors, ≥3:1 on the sheet, and white text ≥4.5:1 on every colour.
+const SECTORS = [
+  {k:"Academia",       tag:"Academia",                 c:"#00826F", a:2007.67, b:2019.12},
+  {k:"Industry",       tag:"Industry",                 c:"#8C6A00", a:2019.25, b:2020.22},
+  {k:"CoLAB",          tag:"Collaborative laboratory", c:"#2D6CC0", a:2020.67, b:2023.63},
+  {k:"Institute",      tag:"Research institute",       c:"#B4521D", a:2023.92, b:2024.96},
+  {k:"Infrastructure", tag:"Research infrastructure",  c:"#8A4FB8", a:2025.17, b:2026.22}
+];
+const sectorOf = p => SECTORS.find(x=>x.tag===p.tag) || SECTORS[0];
+function openPosition(p){
+  const d = document.getElementById("pos-"+POSITIONS.indexOf(p)); if(!d) return;
+  d.open = true; d.scrollIntoView({behavior:"smooth",block:"center"}); d.querySelector("summary").focus({preventScroll:true});
+}
+function drawCareer(el){
+  const narrow = el.clientWidth < 700;
+  return narrow ? drawCareerVertical(el) : drawCareerHorizontal(el);
+}
+function careerLabel(svg, p, x, y, anchor){
+  const g = s("g",{class:"cl"},svg);
+  const a = anchor || "start";
+  s("text",{class:"lbl",x,y,"text-anchor":a},g).textContent = p.when.replace(/([A-Z][a-z]{2}) (\d{4})/g,"$2").replace(" – ","–");
+  s("text",{class:"lane-lbl",x,y:y+16,"text-anchor":a,style:"font-weight:600"},g).textContent = p.short;
+  s("text",{class:"lane-sub",x,y:y+31,"text-anchor":a},g).textContent = p.orgS;
+  return g;
+}
+function bindPos(node, p){
+  bindTip(node, ()=>[{v:p.when,key:true},{l:p.title},{l:p.org},{l:"Click to read more"}]);
+  node.setAttribute("role","button");
+  node.setAttribute("aria-label",`${p.title}, ${p.org}, ${p.when}. Open details`);
+  node.style.cursor="pointer";
+  node.addEventListener("click",()=>{ tipHide(); openPosition(p); });
+  node.addEventListener("keydown",e=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); tipHide(); openPosition(p); } });
+}
+function drawCareerHorizontal(el){
+  const W0 = Math.max(600, el.clientWidth), tierH = 56, pad = 6, barH = 22;
+  const x0=2007.4, x1=2026.6, X=v=>pad+(v-x0)/(x1-x0)*(W0-2*pad);
+  const rows=[...POSITIONS].sort((a,b)=>a.a-b.a);
+  const probe = base(el, 10).svg;
+  const widths = rows.map(p=>{ const g=careerLabel(probe,p,0,0); const w=g.getBBox().width; g.remove(); return w+14; });
+  // labels alternate above / below the bar; within a side, tiers are assigned right-to-left so that
+  // a label sits one tier further out than any later label it would hit (leaders never cross text)
+  const place = rows.map((p,i)=>({p, side:i%2?"below":"above", ax:X(p.a), lx:Math.min(X(p.a), W0+30-widths[i]), w:widths[i], tier:0}));
+  ["above","below"].forEach(side=>{
+    const q=place.filter(r=>r.side===side);
+    for(let i=q.length-1;i>=0;i--){ let t=0; for(let k=i+1;k<q.length;k++){ if(q[k].lx < q[i].lx+q[i].w+12) t=Math.max(t,q[k].tier+1); } q[i].tier=t; }
+  });
+  const tA=Math.max(0,...place.filter(r=>r.side==="above").map(r=>r.tier))+1;
+  const tB=Math.max(0,...place.filter(r=>r.side==="below").map(r=>r.tier))+1;
+  const yearRow=18, top=8;
+  const barTop = top + tA*tierH + 6, barBot = barTop+barH, H = barBot + yearRow + 10 + tB*tierH;
+  const {svg,W}=base(el,H);
+  svg.setAttribute("aria-label",`Career timeline, 2007 to 2026: ${rows.length} positions in sequence, coloured by kind of organisation`);
+  // year ticks just under the bar
+  const g=s("g",{class:"axis"},svg);
+  for(let y=2008;y<=2026;y+=2){ s("line",{x1:X(y),x2:X(y),y1:barBot+2,y2:barBot+6,stroke:"var(--ink-3)"},g); s("text",{x:X(y),y:barBot+yearRow,"text-anchor":"middle"},g).textContent=y; }
+  s("line",{x1:X(x0),x2:X(x1),y1:barTop+barH/2,y2:barTop+barH/2,stroke:"var(--rule)"},svg);
+  // leaders + labels
+  place.forEach(({p,side,ax,lx,tier})=>{
+    const lx2=Math.min(lx,ax), up = side==="above";
+    const ly = up ? barTop - 10 - tier*tierH - 35 : barBot + yearRow + 22 + tier*tierH;  // first-line baseline
+    const far = up ? ly-13 : ly+37, near = up ? barTop : barBot;
+    const knee = up ? barTop-8 : barBot+yearRow+6;
+    s("path",{d: lx2<ax ? `M${lx2},${far}V${knee}H${ax}V${near}` : `M${ax},${far}V${near}`,fill:"none",stroke:"var(--ink-3)","stroke-width":1},svg);
+    s("circle",{cx:lx2,cy:far,r:2.2,fill:"var(--ink-3)"},svg);
+    careerLabel(svg,p,lx2+7,ly);
+    const hx=lx2-4, hw=Math.max(28, Math.max(X(p.b), lx2+widths[rows.indexOf(p)]) - hx + 4);
+    const hit=s("rect",{class:"hit",x:hx,y:up?far-6:near,width:hw,height:up?(near-far+6):(far-near+6)},svg);
+    bindPos(hit,p);
+  });
+  // the bar itself: one segment per position, coloured by sector; sector name written in its longest segment
+  rows.forEach(p=>{
+    const sec=sectorOf(p), x=X(p.a), w=Math.max(5,X(p.b)-X(p.a));
+    s("rect",{x,y:barTop,width:w,height:barH,rx:4,fill:sec.c,stroke:"var(--sheet)","stroke-width":2},svg);
+    const hit=s("rect",{class:"hit",x,y:barTop-2,width:Math.max(24,w),height:barH+4},svg); bindPos(hit,p);
+  });
+}
+function drawCareerVertical(el){
+  const rows=[...POSITIONS].sort((a,b)=>b.a-a.a);     // newest first, like the list below
+  const yPer=34, top=14, x0=2026.6, x1=2007.4;
+  const Y=v=>top+(x0-v)*yPer, H=Y(x1)+14;
+  const {svg,W}=base(el,H);
+  svg.setAttribute("aria-label",`Career timeline, 2026 back to 2007: ${rows.length} positions`);
+  const tx=44;
+  const g=s("g",{class:"axis"},svg);
+  for(let y=2026;y>=2008;y-=2){ s("text",{x:0,y:Y(y)+4},g).textContent=y; s("line",{x1:tx-8,x2:tx+8,y1:Y(y),y2:Y(y),stroke:"var(--rule)"},g); }
+  s("line",{x1:tx,x2:tx,y1:Y(x0),y2:Y(x1),stroke:"var(--rule)"},svg);
+  let lastBottom=-1e9;
+  rows.forEach(p=>{
+    const y1=Y(p.b), y2=Y(p.a);
+    s("rect",{x:tx-7,y:y1,width:14,height:Math.max(5,y2-y1),rx:4,fill:sectorOf(p).c,stroke:"var(--sheet)","stroke-width":2},svg);
+    let ly=Math.max(y1+12, lastBottom+16); lastBottom=ly+31;
+    s("path",{d:`M${tx+8},${(y1+y2)/2}H${tx+18}V${ly-4}H${tx+24}`,fill:"none",stroke:"var(--ink-3)"},svg);
+    careerLabel(svg,p,tx+28,ly);
+    const hit=s("rect",{class:"hit",x:tx-10,y:Math.min(y1,ly-14),width:W-tx+10,height:Math.max(y2,ly+36)-Math.min(y1,ly-14)},svg);
+    bindPos(hit,p);
+  });
+}
+
+function drawActivity(el){
+  const R = [["Events co-organised",EVENTS],["Students supervised",SUPERVISION.map(x=>[x[0],x[1],x[5],x[2]+" · "+x[3]])],["Guest lectures",LECTURES],["Invited talks",TALKS]];
+  const narrow = el.clientWidth<640, lab = narrow?0:170, rowH = narrow?66:52, axisH=24;
+  const H = R.length*rowH + axisH; const {svg,W}=base(el,H);
+  svg.setAttribute("aria-label","Teaching and community activities per year, 2014 to 2025");
+  const years=[]; for(let y=2014;y<=2025;y++) years.push(y);
+  const band=(W-lab-4)/years.length, X=y=>lab+band*(y-2014)+band/2;
+  const g=s("g",{class:"axis"},svg);
+  years.forEach(y=>{ if(narrow && y%2) return; s("text",{x:X(y),y:H-6,"text-anchor":"middle"},g).textContent = narrow? "’"+String(y).slice(2) : y; });
+  R.forEach(([name,items],ri)=>{
+    const yTop = ri*rowH, base = yTop + rowH - 10;
+    s("line",{x1:lab,x2:W-4,y1:base+6,y2:base+6,stroke:"var(--grid)"},svg);
+    const t=s("text",{class:"lane-lbl",x:0,y:narrow? yTop+14 : yTop+rowH/2+4},svg); t.textContent=`${name} (${items.length})`;
+    years.forEach(y=>{
+      const its = items.filter(it=>it[0]===y);
+      its.forEach((it,k)=> s("circle",{cx:X(y),cy:base-k*10,r:4,fill:"var(--data)",stroke:"var(--sheet)","stroke-width":2},svg));
+      if(its.length){ const hit=s("rect",{class:"hit",x:X(y)-band/2,y:yTop+ (narrow?18:2),width:band,height:rowH-(narrow?18:2),"aria-label":`${name}, ${y}: ${its.length}`},svg);
+        bindTip(hit,()=>[{v:`${its.length} · ${y}`,key:true},{l:name}, ...its.map(it=>({l:"· "+it[2]}))]); }
+    });
+  });
+}
+
+function drawTraining(el){
+  const areas={}; TRAINING.forEach(t=>{ areas[t[4]]=(areas[t[4]]||0)+t[3]; });
+  const rows=Object.entries(areas).sort((a,b)=>b[1]-a[1]);
+  const narrow=el.clientWidth<560, lab=narrow?0:230, rowH=narrow?46:34, H=rows.length*rowH+6;
+  const {svg,W}=base(el,H); svg.setAttribute("aria-label","Training hours by area");
+  const max=Math.max(...rows.map(r=>r[1])), X=v=>(W-lab-60)*v/max;
+  rows.forEach(([k,v],i)=>{
+    const yb = i*rowH + (narrow?32:rowH/2);
+    s("text",{class:"lane-lbl",x:0,y:narrow?yb-12:yb+4},svg).textContent=k;
+    s("path",{d:`M${lab},${yb-6}H${lab+X(v)-4}Q${lab+X(v)},${yb-6} ${lab+X(v)},${yb-2}V${yb+2}Q${lab+X(v)},${yb+6} ${lab+X(v)-4},${yb+6}H${lab}Z`,fill:"var(--data)"},svg);
+    s("text",{class:"end-lbl",x:lab+X(v)+8,y:yb+4.5},svg).textContent=v+" h";
+    const n = TRAINING.filter(t=>t[4]===k).length;
+    const hit=s("rect",{class:"hit",x:lab,y:yb-12,width:Math.max(24,X(v)+50),height:24,"aria-label":`${k}: ${v} hours, ${n} courses`},svg);
+    bindTip(hit,()=>[{v:v+" hours",key:true},{l:`${k} · ${n} course${n>1?"s":""}`}]);
+  });
+}
+
+/* ============================ ASSEMBLY ============================ */
+const tabs=$("#tabs"), panels=$("#panels");
+FOLDERS.forEach((f,i)=>{
+  // cabinet tab
+  const t=h("button",{class:"tab"+(f.dark?" dark":""),role:"tab",id:"tab-"+f.id,"aria-controls":"panel-"+f.id,"aria-selected":"false",tabindex:"-1",type:"button",style:`--c:${f.c}`,onclick:()=>openFolder(f.id,false)}, h("span",{class:"n",text:f.n}), f.label);
+  tabs.append(t);
+  // panel
+  const p=h("section",{class:"panel"+(f.id==="contact"?" contact-panel":""),role:"tabpanel",id:"panel-"+f.id,"aria-labelledby":"tab-"+f.id,hidden:"",style:`--c:${f.c}`});
+  const sh=h("div",{class:"sheet"}); p.append(sh); panels.append(p);
+  BUILD[f.id](f, sh);
+});
+
+// hero: profile links and the organisations strip
+const HL = $("#hero-links");
+PROFILES.forEach(p=>HL.append(h("a",{class:"ico",href:p.url,target:p.k==="email"?"_self":"_blank",rel:"noopener","aria-label":p.label,title:p.label}, icon(p.k))));
+const W = $("#worked");
+["ffulisboa","ist","itqb","ceb","fairjourney","aquavalor","imm","biodata"].forEach(k=>W.append(logo(k)));
+
+function redraw(){ CHARTS.forEach(c=>{ if(c.el.offsetParent!==null) c.fn(c.el); }); }
+function openFolder(id, scroll){
+  FOLDERS.forEach((f,i)=>{
+    const on=f.id===id, t=$("#tab-"+f.id), p=$("#panel-"+f.id);
+    t.setAttribute("aria-selected",on); t.tabIndex=on?0:-1; p.hidden=!on;
+    if(on){ t.scrollIntoView({block:"nearest",inline:"nearest"}); }
+  });
+  history.replaceState(null,"","#"+id);
+  tipHide(); redraw();
+  if(scroll) $("#cabinet").scrollIntoView({behavior:"smooth"});
+}
+tabs.addEventListener("keydown",e=>{
+  const ids=FOLDERS.map(f=>f.id), cur=ids.indexOf(document.activeElement.id.replace("tab-",""));
+  if(cur<0) return; let n=cur;
+  if(e.key==="ArrowRight") n=(cur+1)%ids.length; else if(e.key==="ArrowLeft") n=(cur-1+ids.length)%ids.length; else if(e.key==="Home") n=0; else if(e.key==="End") n=ids.length-1; else return;
+  e.preventDefault(); openFolder(ids[n],false); $("#tab-"+ids[n]).focus();
+});
+let rt; addEventListener("resize",()=>{ clearTimeout(rt); rt=setTimeout(redraw,120); });
+addEventListener("scroll",tipHide,{passive:true});
+const start = (location.hash||"").slice(1);
+openFolder(FOLDERS.some(f=>f.id===start)? start : "profile", false);
+if(document.fonts) document.fonts.ready.then(redraw);
+addEventListener("beforeprint",()=>{ document.querySelectorAll(".panel").forEach(p=>p.hidden=false); document.querySelectorAll("details").forEach(d=>d.open=true); redraw(); });
+</script>
+</body>
+</html>
