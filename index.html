@@ -319,7 +319,7 @@ footer .dot{color:var(--brand)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 
 /* ---------- cover: the portfolio is closed when the site opens ---------- */
-#cover{display:none}
+#cover{display:none;transition:opacity .45s}
 html.cover-on{overflow:hidden}
 html.cover-on #cover{display:block;position:fixed;inset:0;z-index:100;perspective:2200px;perspective-origin:0 50%}
 .cv-book{position:absolute;inset:clamp(10px,1.6vw,22px);transform-style:preserve-3d;transform-origin:0 50%;
@@ -331,7 +331,7 @@ html.cover-on #cover{display:block;position:fixed;inset:0;z-index:100;perspectiv
 .cv-front::after{content:"";position:absolute;left:0;top:0;bottom:0;width:38px;pointer-events:none;
   background:linear-gradient(90deg,rgba(0,0,0,.35),rgba(0,0,0,.08) 40%,rgba(255,255,255,.05) 55%,transparent)}
 .cv-back{transform:rotateY(180deg);background:#E9E3D7;background-image:var(--grain);box-shadow:inset -30px 0 40px -30px rgba(0,0,0,.25)}
-.cv-book:hover:not(.opening){transform:rotateY(-4deg)}
+.cv-book:hover:not(.opening):not(.closing){transform:rotateY(-4deg)}
 .cv-in{position:relative;z-index:1;height:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;
   gap:clamp(20px,4vw,60px);padding:clamp(28px,5vw,72px) clamp(36px,7vw,110px) clamp(28px,5vw,72px) clamp(44px,6vw,96px)}
 .cv-top{position:absolute;left:clamp(44px,6vw,96px);right:clamp(36px,7vw,110px);top:clamp(20px,3vw,36px);display:flex;justify-content:space-between;color:#9DBFB8;z-index:1}
@@ -357,6 +357,8 @@ html.cover-on #cover{display:block;position:fixed;inset:0;z-index:100;perspectiv
   transition:transform .4s cubic-bezier(.5,-0.4,.7,1),opacity .35s .1s}
 .cv-book.opening .cv-strap{transform:translateX(70px) rotate(10deg);opacity:0}
 .cv-book.opening{transform:rotateY(-172deg);transition-delay:.28s}
+/* closing again: the cover swings shut first, then the strap snaps back over it */
+.cv-book.closing .cv-strap{transition:transform .45s cubic-bezier(.3,0,.2,1.4) 1.05s,opacity .3s 1.05s}
 html.cover-on #cover.fade{transition:opacity .5s;opacity:0}
 @keyframes cvpulse{0%,100%{box-shadow:0 0 0 0 rgba(127,209,193,.0)}50%{box-shadow:0 0 0 6px rgba(127,209,193,.12)}}
 .cv-open{animation:cvpulse 2.6s ease-in-out infinite}
@@ -371,6 +373,10 @@ html.cover-on #cover.fade{transition:opacity .5s;opacity:0}
 }
 @media (prefers-reduced-motion:reduce){ .cv-book,.cv-strap{transition:none!important} .cv-open{animation:none} }
 @media print{ #cover{display:none!important} html.cover-on{overflow:visible} }
+/* her name closes the file again */
+.name-btn{all:unset;cursor:pointer;display:inline-block;transition:opacity .2s}
+.name-btn:hover{opacity:.82}
+.name-btn:focus-visible{outline:2px solid var(--brand);outline-offset:6px;border-radius:2px}
 @media print{
   body{background:#fff}
   .tabs,#tip,.filters,.more{display:none!important}
@@ -420,7 +426,7 @@ html.cover-on #cover.fade{transition:opacity .5s;opacity:0}
 
   <section class="hero">
     <div class="hero-text">
-      <h1 class="name">Catarina<br>Milho</h1>
+      <h1 class="name"><button class="name-btn" id="name-close" type="button" title="Close the file" aria-label="Catarina Milho — close the file and return to the cover">Catarina<br>Milho</button></h1>
       <p class="role">PhD in Chemical &amp; Biological Engineering</p>
       <p class="lede"><span class="l1">Over fifteen years of laboratory research.</span> From bacteriophages and biofilms to water and gut microbiomes, alongside grant writing, project and laboratory management, and accreditation.</p>
       <div class="hero-rule"></div>
@@ -1196,56 +1202,65 @@ const start = (location.hash||"").slice(1);
 openFolder(FOLDERS.some(f=>f.id===start)? start : "profile", false);
 if(document.fonts) document.fonts.ready.then(redraw);
 
-/* ---------- cover: streak-plate art and the opening ---------- */
+/* ---------- cover: streak-plate art, the opening, and closing it again from her name ---------- */
 (()=>{
-  const cover=$("#cover"); if(!document.documentElement.classList.contains("cover-on")) return;
-  // the art: a Petri dish streaked in four quadrants, colonies thinning out along the streak (seeded, so it is always the same plate)
-  let seed=7; const R=()=>{ seed=(seed*16807)%2147483647; return (seed-1)/2147483646; };
-  const svg=s("svg",{viewBox:"-200 -200 400 400",role:"presentation"},$("#cv-art"));
-  s("circle",{r:192,fill:"rgba(255,255,255,.03)",stroke:"#7FD1C1","stroke-opacity":.55,"stroke-width":1.2},svg);
-  s("circle",{r:182,fill:"none",stroke:"#7FD1C1","stroke-opacity":.22,"stroke-width":1},svg);
-  s("ellipse",{cx:-70,cy:-118,rx:70,ry:16,transform:"rotate(-28 -70 -118)",fill:"rgba(255,255,255,.05)"},svg);
-  const COL=["#E3CCAF","#DDC5B8","#CDD5C8","#E8DCC6","#F3F0EA","#CDD7D9"];
-  const zones=[{a0:200,a1:280,n:40,r:[4,9]},{a0:290,a1:370,n:26,r:[3,7]},{a0:15,a1:95,n:15,r:[3,6]},{a0:105,a1:185,n:7,r:[4,11]}];
-  const P=(ang,rad)=>[Math.cos(ang*Math.PI/180)*rad, Math.sin(ang*Math.PI/180)*rad];
-  zones.forEach((z,zi)=>{
-    // zig-zag streak inside the quadrant
-    const pts=[]; const steps=7;
-    for(let k=0;k<=steps;k++){ const ang=z.a0+(z.a1-z.a0)*k/steps; const rad=k%2?150:60; pts.push(P(ang,rad)); }
-    s("polyline",{points:pts.map(p=>p.map(v=>v.toFixed(1)).join(",")).join(" "),fill:"none",stroke:"#7FD1C1","stroke-opacity":.35,"stroke-width":1,"stroke-linejoin":"round"},svg);
-    for(let c=0;c<z.n;c++){
-      const seg=Math.floor(R()*steps), f=R(), A=pts[seg], B=pts[seg+1];
-      const x=A[0]+(B[0]-A[0])*f+(R()-.5)*16, y=A[1]+(B[1]-A[1])*f+(R()-.5)*16;
-      if(Math.hypot(x,y)>172) continue;
-      const r=z.r[0]+R()*(z.r[1]-z.r[0]), col=COL[Math.floor(R()*COL.length)];
-      s("circle",{cx:x.toFixed(1),cy:y.toFixed(1),r:r.toFixed(1),fill:col,"fill-opacity":.82},svg);
-      if(R()<.25) s("circle",{cx:x.toFixed(1),cy:y.toFixed(1),r:(r+3).toFixed(1),fill:"none",stroke:col,"stroke-opacity":.5},svg);
-    }
-  });
-  // a phage plaque: a clear halo in the last quadrant
-  s("circle",{cx:-58,cy:86,r:22,fill:"#0A4646",stroke:"#7FD1C1","stroke-opacity":.5,"stroke-dasharray":"2 3"},svg);
-  s("text",{class:"cap",x:0,y:222,"text-anchor":"middle",fill:"#9DBFB8",style:"font:500 9px var(--mono);letter-spacing:.18em;text-transform:uppercase"},svg).textContent="Streak plate · four quadrants";
-
-  const book=$("#cv-book"), btn=$("#cv-open");
+  const root=document.documentElement, cover=$("#cover"), book=$("#cv-book"), btn=$("#cv-open");
   const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
-  let done=false;
-  const finish=()=>{ document.documentElement.classList.remove("cover-on"); cover.remove(); try{sessionStorage.setItem("cm-cover","1");}catch(e){} redraw(); };
+  let artDone=false, shut=root.classList.contains("cover-on"), busy=false;
+  const drawArt=()=>{ if(artDone) return; artDone=true;
+    // the art: a Petri dish streaked in four quadrants, colonies thinning out along the streak (seeded, so it is always the same plate)
+    let seed=7; const R=()=>{ seed=(seed*16807)%2147483647; return (seed-1)/2147483646; };
+    const svg=s("svg",{viewBox:"-200 -200 400 400",role:"presentation"},$("#cv-art"));
+    s("circle",{r:192,fill:"rgba(255,255,255,.03)",stroke:"#7FD1C1","stroke-opacity":.55,"stroke-width":1.2},svg);
+    s("circle",{r:182,fill:"none",stroke:"#7FD1C1","stroke-opacity":.22,"stroke-width":1},svg);
+    s("ellipse",{cx:-70,cy:-118,rx:70,ry:16,transform:"rotate(-28 -70 -118)",fill:"rgba(255,255,255,.05)"},svg);
+    const COL=["#E3CCAF","#DDC5B8","#CDD5C8","#E8DCC6","#F3F0EA","#CDD7D9"];
+    const zones=[{a0:200,a1:280,n:40,r:[4,9]},{a0:290,a1:370,n:26,r:[3,7]},{a0:15,a1:95,n:15,r:[3,6]},{a0:105,a1:185,n:7,r:[4,11]}];
+    const P=(ang,rad)=>[Math.cos(ang*Math.PI/180)*rad, Math.sin(ang*Math.PI/180)*rad];
+    zones.forEach((z,zi)=>{
+      // zig-zag streak inside the quadrant
+      const pts=[]; const steps=7;
+      for(let k=0;k<=steps;k++){ const ang=z.a0+(z.a1-z.a0)*k/steps; const rad=k%2?150:60; pts.push(P(ang,rad)); }
+      s("polyline",{points:pts.map(p=>p.map(v=>v.toFixed(1)).join(",")).join(" "),fill:"none",stroke:"#7FD1C1","stroke-opacity":.35,"stroke-width":1,"stroke-linejoin":"round"},svg);
+      for(let c=0;c<z.n;c++){
+        const seg=Math.floor(R()*steps), f=R(), A=pts[seg], B=pts[seg+1];
+        const x=A[0]+(B[0]-A[0])*f+(R()-.5)*16, y=A[1]+(B[1]-A[1])*f+(R()-.5)*16;
+        if(Math.hypot(x,y)>172) continue;
+        const r=z.r[0]+R()*(z.r[1]-z.r[0]), col=COL[Math.floor(R()*COL.length)];
+        s("circle",{cx:x.toFixed(1),cy:y.toFixed(1),r:r.toFixed(1),fill:col,"fill-opacity":.82},svg);
+        if(R()<.25) s("circle",{cx:x.toFixed(1),cy:y.toFixed(1),r:(r+3).toFixed(1),fill:"none",stroke:col,"stroke-opacity":.5},svg);
+      }
+    });
+    // a phage plaque: a clear halo in the last quadrant
+    s("circle",{cx:-58,cy:86,r:22,fill:"#0A4646",stroke:"#7FD1C1","stroke-opacity":.5,"stroke-dasharray":"2 3"},svg);
+    s("text",{class:"cap",x:0,y:222,"text-anchor":"middle",fill:"#9DBFB8",style:"font:500 9px var(--mono);letter-spacing:.18em;text-transform:uppercase"},svg).textContent="Streak plate · four quadrants";
+  };
+  const onWheel=e=>{ if(e.deltaY>8) open(); };
+  const onKey=e=>{ if(["Enter"," ","ArrowDown","PageDown"].includes(e.key)){ e.preventDefault(); open(); } };
+  const arm=on=>{ const f=on?addEventListener:removeEventListener; f("wheel",onWheel,{passive:true}); f("keydown",onKey); };
+  const finish=()=>{ root.classList.remove("cover-on"); cover.classList.remove("fade"); busy=false; try{sessionStorage.setItem("cm-cover","1");}catch(e){} redraw(); };
   const open=()=>{
-    if(done) return; done=true;
-    removeEventListener("wheel",onWheel); removeEventListener("keydown",onKey);
+    if(!shut || busy) return; shut=false; busy=true; arm(false);
     if(reduce){ cover.classList.add("fade"); setTimeout(finish,500); return; }
     book.classList.add("opening");
     setTimeout(()=>cover.classList.add("fade"),1250);
     setTimeout(finish,1700);
   };
-  const onWheel=e=>{ if(e.deltaY>8) open(); };
-  const onKey=e=>{ if(["Enter"," ","ArrowDown","PageDown"].includes(e.key)){ e.preventDefault(); open(); } };
+  const close=()=>{
+    if(shut || busy) return; shut=true; busy=true; drawArt();
+    book.classList.add("opening");              // start from the open position, while still hidden
+    cover.classList.add("fade"); root.classList.add("cover-on");
+    void cover.offsetWidth;                     // commit that state before animating out of it
+    cover.classList.remove("fade");
+    if(reduce){ book.classList.remove("opening"); }
+    else { book.classList.add("closing"); book.classList.remove("opening"); }
+    setTimeout(()=>{ book.classList.remove("closing"); busy=false; arm(true); btn.focus({preventScroll:true}); }, reduce?450:1550);
+  };
   book.addEventListener("click",open);
-  addEventListener("wheel",onWheel,{passive:true});
-  addEventListener("keydown",onKey);
   let ty=null; cover.addEventListener("touchstart",e=>{ ty=e.touches[0].clientY; },{passive:true});
   cover.addEventListener("touchmove",e=>{ if(ty!=null && ty-e.touches[0].clientY>30) open(); },{passive:true});
-  btn.focus({preventScroll:true});
+  $("#name-close").addEventListener("click",close);
+  if(shut){ drawArt(); arm(true); btn.focus({preventScroll:true}); }
 })();
 
 addEventListener("beforeprint",()=>{ document.querySelectorAll(".panel").forEach(p=>p.hidden=false); document.querySelectorAll("details").forEach(d=>d.open=true); redraw(); });
