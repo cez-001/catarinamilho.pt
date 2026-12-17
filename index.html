@@ -57,7 +57,7 @@ a:hover{color:var(--data)}
 /* ---------- hero ---------- */
 .hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:end;padding:clamp(36px,5vw,64px) 0 clamp(28px,4vw,44px)}
 .name{font-family:var(--sans);font-stretch:62%;font-variation-settings:"wdth" 62;font-weight:780;text-transform:uppercase;
-  font-size:clamp(68px,11.6vw,168px);line-height:.84;letter-spacing:-.01em;margin:0;color:var(--brand)}
+  font-size:clamp(68px,11.6vw,168px);line-height:.84;letter-spacing:-.01em;margin:0;color:var(--brand);transform:translateY(var(--pn,0px));will-change:transform}
 .role{margin:22px 0 0;color:var(--ink);font:500 13px/1.5 var(--mono);letter-spacing:.16em;text-transform:uppercase}
 .lede{font:400 clamp(17px,1.45vw,20px)/1.45 var(--serif);margin:20px 0 0;max-width:40ch;color:var(--ink)}
 .lede .l1{display:block;white-space:nowrap}
@@ -1156,12 +1156,14 @@ FOLDERS.forEach((f,i)=>{
   BUILD[f.id](f, sh);
 });
 
-// parallax: as the page scrolls, the green disc and its ring sink behind the portrait at different speeds
+// parallax: as the page scrolls, the green disc and its ring sink behind the portrait at different speeds,
+// while the name drifts up a little faster than the page, as if it sat in front
 (()=>{
-  const V=$(".visual"); if(!V || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const V=$(".visual"), N=$(".hero .name"); if(!V || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   let tick=false;
   const upd=()=>{ tick=false; const y=Math.max(0,Math.min(scrollY, V.offsetHeight*1.2));
-    V.style.setProperty("--pd",(y*.22).toFixed(1)+"px"); V.style.setProperty("--pr",(y*.12).toFixed(1)+"px"); };
+    V.style.setProperty("--pd",(y*.22).toFixed(1)+"px"); V.style.setProperty("--pr",(y*.12).toFixed(1)+"px");
+    if(N) N.style.setProperty("--pn",(y*-.16).toFixed(1)+"px"); };
   addEventListener("scroll",()=>{ if(!tick){ tick=true; requestAnimationFrame(upd); } },{passive:true});
   upd();
 })();
