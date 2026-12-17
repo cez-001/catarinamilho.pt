@@ -71,8 +71,9 @@ a:hover{color:var(--data)}
 .hero-text{padding-bottom:clamp(28px,4vw,48px);align-self:end}
 /* the photo column takes the height of the text column: the top of her hair lines up with the top of the name */
 .visual{position:relative;align-self:stretch;min-height:420px;container-type:size;overflow:visible}
-.visual .disc{position:absolute;left:63%;top:14cqh;width:78cqh;aspect-ratio:1;border-radius:50%;background:var(--brand);transform:translateX(-50%)}
-.visual .ring{position:absolute;left:63%;top:calc(14cqh - 16px);width:calc(78cqh + 32px);aspect-ratio:1;border-radius:50%;border:1px solid var(--brand);opacity:.3;transform:translateX(-50%) translateX(-14px)}
+.visual{clip-path:inset(-50vh -50vw 0 -50vw)}
+.visual .disc{position:absolute;left:63%;top:14cqh;width:78cqh;aspect-ratio:1;border-radius:50%;background:var(--brand);transform:translateX(-50%) translateY(var(--pd,0px));will-change:transform}
+.visual .ring{position:absolute;left:63%;top:calc(14cqh - 16px);width:calc(78cqh + 32px);aspect-ratio:1;border-radius:50%;border:1px solid var(--brand);opacity:.3;transform:translateX(-50%) translateX(-14px) translateY(var(--pr,0px));will-change:transform}
 /* a tight halo in the page tone separates the dark curls from the dark green */
 .visual img{position:absolute;bottom:0;left:40%;height:106cqh;width:auto;max-width:none;transform:translateX(-50%);
   filter:drop-shadow(0 0 1px rgba(243,240,234,.4))}
@@ -109,7 +110,7 @@ a:hover .logo,.entry:hover .logo,.grant:hover .logo,.logo:hover{filter:none;opac
 
 /* ---------- cabinet ---------- */
 .cabinet{padding:44px 0 80px}
-.tabs{display:flex;align-items:flex-end;gap:0;padding:0 10px;overflow-x:auto;scrollbar-width:none;position:relative;z-index:2;margin-bottom:-1px}
+.tabs{display:flex;flex-wrap:wrap;align-items:flex-end;row-gap:6px;padding:0 10px;position:relative;z-index:2;margin-bottom:-1px}
 .tabs::-webkit-scrollbar{display:none}
 .tabs .tab{position:relative;margin-right:3px;transform:translateY(4px);opacity:.82;transition:transform .15s ease,opacity .15s;padding:10px 14px}
 .tabs .tab .n{display:none}
@@ -308,6 +309,9 @@ footer .dot{color:var(--brand)}
   .pcard .pl,.pcard .ph{align-self:start}
   .email-big{gap:12px;font-size:17px}
   .pubs li{grid-template-columns:1fr;gap:2px}
+  .tabs{padding:0 2px;row-gap:4px}
+  .tabs .tab{flex:1 1 auto;text-align:center;margin-right:3px;padding:9px 7px 8px;font-size:10px;letter-spacing:.04em}
+  .tabs .tab[aria-selected="true"]{padding-bottom:10px}
   .f-head{grid-template-columns:1fr}
   .tile.lead .v{font-size:48px}
   .tile .v{font-size:34px}
@@ -1071,6 +1075,16 @@ FOLDERS.forEach((f,i)=>{
   BUILD[f.id](f, sh);
 });
 
+// parallax: as the page scrolls, the green disc and its ring sink behind the portrait at different speeds
+(()=>{
+  const V=$(".visual"); if(!V || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  let tick=false;
+  const upd=()=>{ tick=false; const y=Math.max(0,Math.min(scrollY, V.offsetHeight*1.2));
+    V.style.setProperty("--pd",(y*.22).toFixed(1)+"px"); V.style.setProperty("--pr",(y*.12).toFixed(1)+"px"); };
+  addEventListener("scroll",()=>{ if(!tick){ tick=true; requestAnimationFrame(upd); } },{passive:true});
+  upd();
+})();
+
 // hero: profile links and the organisations strip
 const HL = $("#hero-links");
 PROFILES.forEach(p=>HL.append(h("a",{class:"ico",href:p.url,target:p.k==="email"?"_self":"_blank",rel:"noopener","aria-label":p.label,title:p.label}, icon(p.k))));
@@ -1082,7 +1096,6 @@ function openFolder(id, scroll){
   FOLDERS.forEach((f,i)=>{
     const on=f.id===id, t=$("#tab-"+f.id), p=$("#panel-"+f.id);
     t.setAttribute("aria-selected",on); t.tabIndex=on?0:-1; p.hidden=!on;
-    if(on){ t.scrollIntoView({block:"nearest",inline:"nearest"}); }
   });
   history.replaceState(null,"","#"+id);
   tipHide(); redraw();
